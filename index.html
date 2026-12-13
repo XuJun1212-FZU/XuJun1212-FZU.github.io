@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -8,1461 +8,129 @@
     <meta name="author" content="徐浚">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="personal_data/portrait-20261029.jpg" type="image/jpeg">
-    <style>
-        :root {
-            --bg: #f4f6f8;
-            --surface: #ffffff;
-            --surface-soft: #f8fafc;
-            --ink: #1f2937;
-            --muted: #5f6b7a;
-            --line: #d8dee6;
-            --accent: #2f5a82;
-            --accent-soft: #e8eff6;
-            --shadow: 0 14px 32px rgba(23, 38, 54, 0.07);
-            --radius: 16px;
-            --container: 1120px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--ink);
-            font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-            line-height: 1.75;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        .container {
-            width: min(var(--container), calc(100% - 40px));
-            margin: 0 auto;
-        }
-
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: rgba(244, 246, 248, 0.94);
-            border-bottom: 1px solid rgba(216, 222, 230, 0.95);
-            backdrop-filter: blur(10px);
-        }
-
-        .site-header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            min-height: 64px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-shrink: 0;
-            min-width: 0;
-        }
-
-        .brand-logos {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex: 0 0 auto;
-        }
-
-        .brand-logo {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-            flex: 0 0 auto;
-            background: transparent;
-        }
-
-        .brand-logo-fzu {
-            transform: scale(1.04);
-        }
-
-        .brand-logo-institute {
-            transform: scale(1);
-        }
-
-        .brand-logo-zhixiao {
-            transform: scale(1.045);
-        }
-
-        .brand-copy {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .brand-title {
-            font-size: 22px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .brand-subtitle {
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .nav a {
-            position: relative;
-            padding: 6px 0;
-        }
-
-        .nav a::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 2px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transform-origin: left center;
-            transition: transform 0.2s ease;
-        }
-
-        .nav a:hover,
-        .nav a:focus-visible {
-            color: var(--ink);
-        }
-
-        .nav a:hover::after,
-        .nav a:focus-visible::after {
-            transform: scaleX(1);
-        }
-
-        .nav-toggle {
-            display: none;
-            width: 40px;
-            height: 40px;
-            padding: 0;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--surface);
-            cursor: pointer;
-        }
-
-        .nav-toggle span,
-        .nav-toggle span::before,
-        .nav-toggle span::after {
-            display: block;
-            width: 18px;
-            height: 2px;
-            margin: 0 auto;
-            background: var(--accent);
-            border-radius: 999px;
-            content: "";
-        }
-
-        .nav-toggle span::before {
-            transform: translateY(-6px);
-        }
-
-        .nav-toggle span::after {
-            transform: translateY(4px);
-        }
-
-        .hero {
-            padding: 44px 0 24px;
-        }
-
-        .hero-panel {
-            display: grid;
-            grid-template-columns: minmax(0, 1.55fr) 220px;
-            gap: 20px;
-            padding: 24px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            box-shadow: var(--shadow);
-            align-items: start;
-        }
-
-        .hero-copy {
-            min-width: 0;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .hero h1 {
-            margin: 0 0 10px;
-            font-size: clamp(30px, 4.4vw, 46px);
-            line-height: 1.18;
-        }
-
-        .hero-role {
-            margin: 0 0 14px;
-            color: var(--accent);
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        .hero-summary {
-            margin: 0 0 18px;
-            max-width: 720px;
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .hero-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-
-        .tag {
-            display: inline-flex;
-            align-items: center;
-            padding: 6px 10px;
-            border-radius: 999px;
-            background: var(--surface-soft);
-            border: 1px solid var(--line);
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .hero-facts {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .hero-fact {
-            padding: 12px 14px;
-            border-radius: 14px;
-            border: 1px solid var(--line);
-            background: linear-gradient(180deg, #ffffff, #f7fbff);
-        }
-
-        .hero-fact-label {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.35;
-        }
-
-        .hero-fact-value {
-            margin-top: 4px;
-            color: var(--ink);
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1.4;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 40px;
-            padding: 9px 15px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: var(--surface);
-            font-size: 14px;
-            font-weight: 700;
-            transition: 0.2s ease;
-        }
-
-        .button:hover,
-        .button:focus-visible {
-            transform: translateY(-1px);
-            border-color: #b9c8d6;
-        }
-
-        .button-primary {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #ffffff;
-        }
-
-        .button-primary:hover,
-        .button-primary:focus-visible {
-            background: #274d70;
-            border-color: #274d70;
-        }
-
-        .hero-side {
-            display: grid;
-            gap: 12px;
-            align-content: start;
-            justify-items: stretch;
-            max-width: 240px;
-        }
-
-        .portrait-card,
-        .fact-card,
-        .section-card,
-        .pub-item,
-        .news-item,
-        .split-card,
-        .contact-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-
-        .portrait-card {
-            width: 100%;
-            padding: 12px;
-            justify-self: stretch;
-        }
-
-        .portrait-frame {
-            overflow: hidden;
-            border-radius: 12px;
-            aspect-ratio: 1 / 1.22;
-            background: #dee5ec;
-        }
-
-        .portrait-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .portrait-note {
-            padding-top: 10px;
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        section {
-            padding: 22px 0;
-            scroll-margin-top: 78px;
-        }
-
-        .section-head {
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .section-title {
-            margin: 0;
-            font-size: 26px;
-            line-height: 1.2;
-        }
-
-        .section-desc {
-            margin: 0;
-            max-width: 760px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .section-card {
-            display: grid;
-            grid-template-rows: 32px auto auto 1fr auto;
-            align-content: start;
-            gap: 12px;
-            padding: 16px;
-        }
-
-        .section-index {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            margin-bottom: 0;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .section-visual {
-            overflow: hidden;
-            aspect-ratio: 16 / 10;
-            border-radius: 14px;
-            border: 1px solid var(--line);
-            background: #dde8f1;
-        }
-
-        .section-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .section-card h3 {
-            min-height: 2.8em;
-            margin: 0;
-            font-size: 18px;
-            line-height: 1.4;
-        }
-
-        .section-card p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .research-more {
-            justify-self: start;
-            margin-top: 2px;
-        }
-
-        .pub-list,
-        .news-list {
-            display: grid;
-            gap: 12px;
-        }
-
-        .pub-item {
-            display: grid;
-            grid-template-columns: 72px 140px minmax(0, 1fr) auto;
-            gap: 16px;
-            padding: 18px 20px;
-            align-items: start;
-        }
-
-        .pub-year {
-            color: var(--accent);
-            font-size: 18px;
-            font-weight: 700;
-            padding-top: 2px;
-        }
-
-        .pub-cover {
-            position: relative;
-            overflow: hidden;
-            min-height: 176px;
-            aspect-ratio: 560 / 760;
-            border-radius: 10px;
-            border: 1px solid rgba(40, 70, 102, 0.22);
-            background: #0f2a40;
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 18px rgba(13, 31, 47, 0.12);
-        }
-
-        .pub-cover img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .pub-cover img.pub-poster {
-            object-fit: contain;
-        }
-
-        .pub-cover-a {
-            background: #183a59;
-        }
-
-        .pub-cover-b {
-            background: #214468;
-        }
-
-        .pub-cover-c {
-            background: #ffffff;
-        }
-
-        .pub-cover-c img {
-            object-fit: contain;
-        }
-
-        .pub-main {
-            min-width: 0;
-        }
-
-        .pub-cta {
-            align-self: center;
-            justify-self: end;
-        }
-
-        .pub-title {
-            margin: 0 0 6px;
-            font-size: 17px;
-            line-height: 1.45;
-        }
-
-        .pub-text,
-        .news-text {
-            margin: 0;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-
-        .pub-authors {
-            margin: 8px 0 0;
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
-            overflow-wrap: anywhere;
-        }
-
-        .pub-details {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-            margin: 12px 0 0;
-        }
-
-        .pub-detail {
-            display: flex;
-            align-items: baseline;
-            min-width: 0;
-            padding: 9px 11px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--surface-soft);
-            font-size: 14px;
-            line-height: 1.6;
-        }
-
-        .pub-detail-journal {
-            grid-column: 1 / -1;
-        }
-
-        .pub-detail dt {
-            flex: 0 0 auto;
-            color: var(--muted);
-        }
-
-        .pub-detail dd {
-            min-width: 0;
-            margin: 0;
-            color: var(--ink);
-            overflow-wrap: anywhere;
-        }
-
-        @media (max-width: 640px) {
-            .pub-details {
-                grid-template-columns: minmax(0, 1fr);
+    <link rel="stylesheet" href="assets/academic/home.css">
+    <script src="js/academic-home.js" defer></script>
+    <noscript>
+        <style>
+            .point, .people-controls, .nav-toggle { display: none }
+            @media (max-width: 1080px) {
+                .site-header { position: relative }
+                .site-header-inner { display: block; height: auto; padding-top: 12px }
+                .nav { display: grid; position: static; padding-inline: 0; box-shadow: none }
             }
-        }
-
-        .pub-evaluation {
-            grid-column: 1 / -1;
-            min-width: 0;
-            padding-top: 20px;
-            border-top: 1px solid #dce0e5;
-        }
-
-        .pub-evaluation h4 {
-            margin: 0 0 18px;
-            color: #8b2432;
-            font-size: 18px;
-            line-height: 1.5;
-        }
-
-        .pub-evaluation-body {
-            display: grid;
-            grid-template-columns: 240px minmax(0, 1fr);
-            gap: 28px;
-            align-items: start;
-        }
-
-
-        .evaluation-divider {
-            width: min(420px, 65%);
-            height: 0;
-            margin: 28px auto;
-            border: 0;
-            border-top: 1px solid #dce0e5;
-        }
-
-        .evaluation-scholar > div {
-            min-width: 0;
-        }
-
-        .evaluation-scholar-name {
-            overflow-wrap: anywhere;
-        }
-
-        .evaluation-pending,
-        .evaluation-excerpt-label {
-            margin: 0 0 12px;
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        .evaluation-scholars {
-            display: grid;
-            gap: 20px;
-        }
-
-        .evaluation-scholar {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-        }
-
-        .evaluation-scholar img {
-            flex: 0 0 72px;
-            width: 72px;
-            height: 72px;
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center 25%;
-        }
-
-        .evaluation-scholar-name {
-            display: block;
-            margin-bottom: 4px;
-            font-size: 16px;
-        }
-
-        .evaluation-scholar p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .evaluation-quote {
-            min-width: 0;
-            margin: 0;
-        }
-
-        .evaluation-quote p {
-            margin: 0 0 14px;
-            font-size: 14px;
-            line-height: 1.85;
-            overflow-wrap: anywhere;
-        }
-
-        .evaluation-quote .evaluation-english {
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 16px;
-            line-height: 1.75;
-        }
-
-        .evaluation-quote .evaluation-chinese {
-            color: var(--muted);
-        }
-
-        .evaluation-reference {
-            color: #8b2432;
-            font-weight: 700;
-        }
-
-        .evaluation-source {
-            display: block;
-            color: var(--muted);
-            font-size: 12px;
-            font-style: normal;
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-        }
-
-        .evaluation-source a {
-            color: var(--accent);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        @media (max-width: 768px) {
-            .pub-evaluation-body {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 24px;
-            }
-        }
-
-        .pub-meta {
-            margin-top: 8px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .meta-tag {
-            display: inline-flex;
-            align-items: center;
-            padding: 4px 9px;
-            border-radius: 999px;
-            background: var(--surface-soft);
-            border: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .news-item {
-            display: grid;
-            grid-template-columns: 96px minmax(0, 1fr) auto;
-            gap: 16px;
-            padding: 17px 20px;
-            align-items: start;
-        }
-
-        .news-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-self: end;
-            align-self: center;
-        }
-
-        .news-date {
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 700;
-            padding-top: 2px;
-        }
-
-        .news-title {
-            margin: 0 0 4px;
-            font-size: 16px;
-            line-height: 1.45;
-        }
-
-        .button-compact {
-            min-height: 36px;
-            padding: 7px 12px;
-            font-size: 13px;
-        }
-
-        .split-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-
-        .split-card {
-            padding: 20px;
-        }
-
-        .split-card h3 {
-            margin: 0 0 12px;
-            font-size: 18px;
-        }
-
-        .item-list {
-            display: grid;
-            gap: 12px;
-        }
-
-        .item {
-            padding-top: 12px;
-            border-top: 1px solid var(--line);
-        }
-
-        .item:first-child {
-            padding-top: 0;
-            border-top: none;
-        }
-
-        .item-title {
-            margin-bottom: 4px;
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .item-text {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .projects-card {
-            scroll-margin-top: 78px;
-        }
-
-        .projects-card-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .projects-card-head h3 {
-            margin: 0;
-        }
-
-        .projects-card-head .button {
-            flex-shrink: 0;
-        }
-
-        .education-card {
-            grid-column: 1 / -1;
-            min-width: 0;
-        }
-
-        .education-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .education-grid > .education-item {
-            min-width: 0;
-            padding-top: 0;
-            border-top: 0;
-        }
-
-        .education-grid > .education-item + .education-item {
-            padding-left: 24px;
-            border-left: 1px solid var(--line);
-        }
-
-        .education-item {
-            display: grid;
-            grid-template-columns: 64px minmax(0, 1fr);
-            align-items: center;
-            gap: 16px;
-        }
-
-        .education-logo {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            object-fit: contain;
-            background: #ffffff;
-        }
-
-        .education-copy {
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-
-        .education-copy .item-title span {
-            display: inline-block;
-        }
-
-        .education-logo-ecut {
-            padding: 8px;
-            border: 1px solid var(--line);
-        }
-
-        @media (max-width: 640px) {
-            .education-grid {
-                gap: 16px;
-            }
-
-            .education-grid > .education-item {
-                grid-template-columns: minmax(0, 1fr);
-                align-content: start;
-                justify-items: start;
-                gap: 12px;
-            }
-
-            .education-grid > .education-item + .education-item {
-                padding-left: 16px;
-            }
-
-            .education-copy .item-title {
-                min-height: 5.25em;
-            }
-
-            .education-logo {
-                width: 56px;
-                height: 56px;
-            }
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 320px;
-            gap: 16px;
-        }
-
-        .contact-card {
-            padding: 20px;
-        }
-
-        .contact-card h3 {
-            margin: 0 0 12px;
-            font-size: 18px;
-        }
-
-        .contact-list {
-            display: grid;
-            gap: 12px;
-        }
-
-        .contact-item {
-            padding-top: 12px;
-            border-top: 1px solid var(--line);
-        }
-
-        .contact-item:first-child {
-            padding-top: 0;
-            border-top: none;
-        }
-
-        .contact-label {
-            margin-bottom: 4px;
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .contact-value {
-            font-size: 15px;
-            font-weight: 700;
-            word-break: break-word;
-        }
-
-        .link-list {
-            display: grid;
-            gap: 10px;
-        }
-
-        .link-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 14px;
-            border-radius: 12px;
-            background: var(--surface-soft);
-            border: 1px solid var(--line);
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .link-item span {
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        .people-section-head {
-            align-items: center;
-        }
-
-        .people-heading-copy {
-            display: grid;
-            gap: 6px;
-        }
-
-        .people-slider {
-            position: relative;
-        }
-
-        .people-track {
-            display: grid;
-            grid-auto-flow: column;
-            grid-auto-columns: 240px;
-            gap: 16px;
-            overflow-x: auto;
-            padding: 2px 2px 14px;
-            scroll-behavior: smooth;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: thin;
-            scrollbar-color: #9cb0c2 transparent;
-            overscroll-behavior-inline: contain;
-            cursor: grab;
-        }
-
-        .people-track:active {
-            cursor: grabbing;
-        }
-
-        .people-track:focus-visible {
-            outline: 3px solid rgba(47, 90, 130, 0.28);
-            outline-offset: 4px;
-            border-radius: var(--radius);
-        }
-
-        .people-track::-webkit-scrollbar {
-            height: 8px;
-        }
-
-        .people-track::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        .people-track::-webkit-scrollbar-thumb {
-            background: #9cb0c2;
-            border-radius: 999px;
-        }
-
-        .person-card {
-            overflow: hidden;
-            scroll-snap-align: start;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-
-        .person-photo {
-            overflow: hidden;
-            margin: 12px 12px 0;
-            aspect-ratio: 1 / 1.22;
-            background: var(--accent-soft);
-            border-radius: 12px;
-        }
-
-        .person-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            user-select: none;
-            -webkit-user-drag: none;
-        }
-
-        .person-photo img.portrait-align-top {
-            object-position: center top;
-        }
-
-        .person-content {
-            min-height: 150px;
-            padding: 16px;
-        }
-
-        .advisor-card {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .advisor-card .person-photo {
-            flex: 0 0 auto;
-        }
-
-        .advisor-card .person-content {
-            display: flex;
-            flex: 1;
-            min-height: 230px;
-            flex-direction: column;
-        }
-
-        .person-name {
-            margin: 0 0 4px;
-            font-size: 18px;
-            line-height: 1.4;
-        }
-
-        .person-role {
-            margin: 0 0 8px;
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .person-intro {
-            margin: 0;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .person-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            align-self: flex-start;
-            min-height: 38px;
-            margin-top: auto;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: var(--accent);
-            color: #fff;
-            font-size: 13px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .person-link:hover,
-        .person-link:focus-visible {
-            background: #234868;
-            transform: translateY(-1px);
-        }
-
-        .people-controls {
-            display: flex;
-            gap: 8px;
-            flex: 0 0 auto;
-        }
-
-        .people-arrow {
-            display: inline-grid;
-            place-items: center;
-            width: 40px;
-            height: 40px;
-            padding: 0;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: var(--surface);
-            color: var(--accent);
-            font: inherit;
-            font-size: 20px;
-            line-height: 1;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-
-        .people-arrow:hover:not(:disabled),
-        .people-arrow:focus-visible:not(:disabled) {
-            border-color: var(--accent);
-            background: var(--accent-soft);
-        }
-
-        .people-arrow:disabled {
-            opacity: 0.35;
-            cursor: default;
-        }
-
-        .site-footer {
-            overflow: hidden;
-            padding: 26px 0 0;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .footer-meta {
-            padding-bottom: 8px;
-        }
-
-        .footer-motto {
-            margin: 0 auto clamp(14px, 2vw, 24px);
-            color: var(--ink);
-            font-family: "STKaiti", "KaiTi", "FangSong", "Songti SC", serif;
-            font-size: clamp(18px, 2.2vw, 28px);
-            font-weight: 600;
-            line-height: 1.5;
-            letter-spacing: 0.18em;
-            text-align: center;
-        }
-
-        .footer-skyline {
-            width: 100%;
-            line-height: 0;
-        }
-
-        .footer-skyline-art {
-            width: 120%;
-            aspect-ratio: 4250 / 334;
-            max-height: 220px;
-            margin: 0 -10%;
-            background: var(--ink);
-            -webkit-mask: url("personal_data/fzu-campus-skyline-footer.png") center bottom / contain no-repeat;
-            mask: url("personal_data/fzu-campus-skyline-footer.png") center bottom / contain no-repeat;
-        }
-
-        @media (max-width: 1024px) {
-            .nav {
-                gap: 8px;
-                font-size: 12px;
-            }
-
-            .hero-panel,
-            .contact-grid,
-            .split-grid,
-            .research-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                width: min(var(--container), calc(100% - 28px));
-            }
-
-            .site-header-inner {
-                min-height: 58px;
-            }
-
-            .brand {
-                gap: 8px;
-            }
-
-            .brand-logos {
-                gap: 4px;
-            }
-
-            .brand-logo {
-                width: 28px;
-                height: 28px;
-            }
-
-            .brand-title {
-                font-size: 17px;
-            }
-
-            .brand-subtitle {
-                font-size: 10px;
-            }
-
-            .nav-toggle {
-                display: inline-grid;
-                place-items: center;
-            }
-
-            .nav {
-                position: absolute;
-                top: calc(100% + 1px);
-                left: 0;
-                right: 0;
-                display: grid;
-                gap: 0;
-                padding: 8px 14px 14px;
-                background: rgba(244, 246, 248, 0.98);
-                border-bottom: 1px solid var(--line);
-                transform: translateY(-10px);
-                opacity: 0;
-                pointer-events: none;
-                transition: 0.2s ease;
-            }
-
-            .nav.open {
-                transform: translateY(0);
-                opacity: 1;
-                pointer-events: auto;
-            }
-
-            .nav a {
-                padding: 12px 4px;
-                border-bottom: 1px solid rgba(216, 222, 230, 0.9);
-            }
-
-            .nav a:last-child {
-                border-bottom: none;
-            }
-
-            .hero {
-                padding-top: 32px;
-            }
-
-            .hero-panel {
-                padding: 18px;
-            }
-
-            .hero-facts {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-side {
-                max-width: none;
-            }
-
-            .portrait-card {
-                width: min(100%, 150px);
-                justify-self: start;
-            }
-
-            .fact-card {
-                width: 100%;
-            }
-
-            .section-title {
-                font-size: 23px;
-            }
-
-            .pub-item,
-            .news-item {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .pub-cover {
-                min-height: 150px;
-                max-width: 220px;
-            }
-
-            .pub-cta {
-                justify-self: start;
-            }
-
-            .news-actions {
-                justify-self: start;
-            }
-
-            .people-track {
-                grid-auto-columns: 150px;
-            }
-
-            .people-section-head {
-                align-items: end;
-            }
-
-            .site-footer {
-                padding-top: 22px;
-            }
-
-            .footer-meta {
-                padding-bottom: 8px;
-                text-align: center;
-            }
-
-            .footer-motto {
-                margin-bottom: 12px;
-                padding: 0 8px;
-                font-size: clamp(14px, 3.8vw, 18px);
-                letter-spacing: 0.04em;
-                white-space: nowrap;
-            }
-
-            .footer-skyline-art {
-                width: 150%;
-                margin: 0 -25%;
-            }
-        }
-        .project-notes {
-            display: grid;
-            gap: 4px;
-            margin-top: 8px;
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 400;
-            line-height: 1.75;
-            overflow-wrap: anywhere;
-        }
-
-        .project-note {
-            margin: 0;
-        }
-
-        .project-note strong {
-            margin-right: 4px;
-            font-weight: 700;
-        }
-
-        .project-note-contribution {
-            color: #8b2432;
-        }
-
-        .project-note-research {
-            color: var(--accent);
-        }
-
-        .project-note span {
-            color: var(--muted);
-            font-weight: 400;
-        }
-
-    </style>
+        </style>
+    </noscript>
 </head>
 <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <svg width="0" height="0" aria-hidden="true" class="symbols">
+        <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+        <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 6l10 7L22 6"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7"/></symbol>
+        <symbol id="i-medal" viewBox="0 0 24 24"><path d="M7 9a5 5 0 1 0 10 0A5 5 0 0 0 7 9ZM8.5 13 6 21l6-3 6 3-2.5-8"/></symbol>
+        <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 13h8"/></symbol>
+        <symbol id="i-case" viewBox="0 0 24 24"><path d="M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Zm4 0V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v3"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+        <symbol id="i-news" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h12v15q0 2 2 2H5q-2 0-2-2ZM17 8h4v11q0 2-2 2M7 9h6m-6 4h6m-6 4h4"/></symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2ZM5 15q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></symbol>
+        <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 13v-3a6 6 0 0 1 6-6M4 12h6v7H4zM14 13v-3a6 6 0 0 1 6-6m-6 8h6v7h-6z"/></symbol>
+    </svg>
     <header class="site-header">
         <div class="container site-header-inner">
-            <div class="brand">
+            <a class="brand" href="#overview" aria-label="福州大学 徐浚 · 个人学术主页">
                 <div class="brand-logos" aria-label="单位标识">
-                    <img class="brand-logo brand-logo-fzu" src="personal_data/fuzhou-university-logo.webp" alt="福州大学校徽">
-                    <img class="brand-logo brand-logo-institute" src="personal_data/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所标识">
-                    <img class="brand-logo brand-logo-zhixiao" src="personal_data/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司标识">
+                    <img class="brand-logo brand-logo-fzu" src="assets/academic/fuzhou-university-logo.webp" alt="福州大学校徽">
+                    <img class="brand-logo brand-logo-institute" src="assets/academic/hydraulic-institute-logo.webp" alt="福州大学液压与气动技术研究所标识">
+                    <img class="brand-logo brand-logo-zhixiao" src="assets/academic/zhixiao-heavy-load-logo.webp" alt="福州智效重载科技有限公司标识">
                 </div>
                 <div class="brand-copy">
                     <div class="brand-title">福州大学 徐浚</div>
                     <div class="brand-subtitle">个人学术主页</div>
                 </div>
-            </div>
-            <button class="nav-toggle" id="navToggle" aria-label="打开导航">
-                <span></span>
-            </button>
-            <nav class="nav" id="siteNav">
-                <a href="#overview">简介</a>
-                <a href="#research">研究</a>
-                <a href="#publications">论文</a>
-                <a href="#news">动态</a>
-                <a href="#profile">经历</a>
-                <a href="#contact">联系</a>
-                <a href="#advisors">团队</a>
+            </a>
+            <button class="nav-toggle" id="navToggle" type="button" aria-controls="siteNav" aria-label="打开导航" aria-expanded="false"><span></span></button>
+            <nav class="nav" id="siteNav" aria-label="主导航">
+                <a href="#overview" aria-current="location">个人主页</a>
+                <a href="#research">研究方向</a>
+                <a href="#publications">代表论著</a>
+                <a href="#research-projects">科研项目</a>
+                <a href="#profile">经历荣誉</a>
+                <a href="#news">近期动态</a>
+                <a href="#advisors">学术团队</a>
+                <a href="#contact"><svg class="icon i-mail" aria-hidden="true"><use href="#i-mail"/></svg>联系我</a>
             </nav>
         </div>
+        <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <main>
-        <section class="hero" id="overview">
-            <div class="container">
-                <div class="hero-panel">
+    <main id="main">
+        <section id="overview" aria-labelledby="name">
+            <div class="hero">
+                <div class="container hero-panel">
                     <div class="hero-copy">
-                        <div class="eyebrow">中共党员</div>
-                        <h1>徐浚 Xavier-Joy</h1>
-                        <!-- TODO: English name -->
-                        <p class="hero-role">
-                            ·福州大学 机械电子工程博士生（硕博连读）<br>
-                            ·2025年中国科协青托博士生专项 入选者<br>
-                            ·流控福建省重点实验室党支部 副书记<br>
-                            ·福州智效重载科技有限公司 法人
+                        <div class="identity">
+                            <div class="portrait-frame"><img src="personal_data/portrait-20261029.jpg" alt="徐浚个人照片" width="1600" height="1600" fetchpriority="high"></div>
+                            <h1 id="name">徐浚 <span lang="en">Xavier-Joy</span></h1>
+                            <span class="affiliation">中共党员</span>
+                        </div>
+                        <ul class="hero-role">
+                            <li><svg class="icon i-cap" aria-hidden="true"><use href="#i-cap"/></svg>福州大学 机械电子工程博士生（硕博连读）</li>
+                            <li><svg class="icon i-medal" aria-hidden="true"><use href="#i-medal"/></svg>2025年中国科协青托博士生专项 入选者</li>
+                            <li><svg class="icon i-lab" aria-hidden="true"><use href="#i-lab"/></svg>流控福建省重点实验室党支部 副书记</li>
+                            <li><svg class="icon i-case" aria-hidden="true"><use href="#i-case"/></svg>福州智效重载科技有限公司 法人</li>
+                        </ul>
+                        <div class="hero-actions">
+                            <a class="button primary" href="#publications"><svg class="icon i-book" aria-hidden="true"><use href="#i-book"/></svg>代表性论著<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a>
+                            <a class="button secondary" href="#news"><svg class="icon i-news" aria-hidden="true"><use href="#i-news"/></svg>近期动态</a>
+                        </div>
+                    </div>
+                    <div class="blueprint" role="group" aria-label="重型多轴运载装备研究方向">
+                        <div class="vehicle">
+                            <img src="assets/academic/chassis.webp" width="1536" height="1024" alt="重型多轴运载装备与电液转向系统概念示意图" fetchpriority="high">
+                            <div class="point point-1">
+                                <button type="button" class="beacon" aria-label="查看电液转向轴模块·同源串联双驱调控" aria-controls="topic-1" aria-expanded="false"></button>
+                                <a id="topic-1" class="callout" href="html/research_sub/series-dual-drive.html"><span>电液转向轴模块<br>同源串联双驱调控</span><svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                            </div>
+                            <div class="point point-2">
+                                <button type="button" class="beacon" aria-label="查看电液转向轴模块·同源并联双驱调控" aria-controls="topic-2" aria-expanded="false"></button>
+                                <a id="topic-2" class="callout" href="html/research_sub/parallel-dual-drive.html"><span>电液转向轴模块<br>同源并联双驱调控</span><svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                            </div>
+                            <div class="point point-3">
+                                <button type="button" class="beacon" aria-label="查看重载电液角单元·同源异驱能效调控" aria-controls="topic-3" aria-expanded="false"></button>
+                                <a id="topic-3" class="callout" href="html/research_sub/corner-unit.html"><span>重载电液角单元<br>同源异驱能效调控</span><svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container about" id="about">
+                <div>
+                    <h2 class="section-title">个人简介<span lang="en">About me</span></h2>
+                    <p class="hero-summary">
+                            徐浚，男，2000年11月生，来自江西南昌（籍贯江西宜春丰城），2020年12月加入中国共产党，自2022年至今均在流体动力与电液智能控制福建省高校重点实验室（福州大学）进行博士阶段的学习（硕博连读），师从教育部青年长江学者-杜恒教授，主要研究方向是<strong>重型多轴运载装备电液智能控制技术</strong>，面向国家重大战略需求和军民装备发展需要，重点围绕分布式重载同源多驱电液转向轴模块能效机理与智能调控、分布式重载同源异驱电液角单元系统与控制等开展产学研工作。
                         </p>
-                        <p class="hero-summary">
-                            徐浚，男，2000年11月生，来自江西南昌（籍贯江西宜春丰城），2020年12月加入中国共产党，自2022年至今均在流体动力与电液智能控制福建省高校重点实验室（福州大学）进行博士阶段的学习（硕博连读），师从教育部青年长江学者-杜恒教授，主要研究方向是重型多轴运载装备电液智能控制技术，面向国家重大战略需求和军民装备发展需要，重点围绕分布式重载同源多驱电液转向轴模块能效机理与智能调控、分布式重载同源异驱电液角单元系统与控制等开展产学研工作。
-                        </p>
-                        <div class="hero-tags">
+                    <div class="hero-tags">
                             <span class="tag">重型多轴运载装备</span>
                             <span class="tag">流体传动与控制</span>
                             <span class="tag">分布式重载多自由度驱控</span>
                             <span class="tag">同源双驱与异驱系统</span>
                             <span class="tag">能效解耦机理与智能调控</span>
                         </div>
-                        <div class="hero-actions">
-                            <a class="button button-primary" href="#publications">代表性论文</a>
-                            <a class="button" href="#news">近期动态</a>
-                            <a class="button" href="html/news.html">动态归档</a>
-                        </div>
-                        <div class="hero-facts">
-                            <div class="hero-fact">
-                                <div class="hero-fact-label">代表性论文</div>
-                                <div class="hero-fact-value">SCI 论文 3 篇</div>
-                            </div>
-                            <div class="hero-fact">
-                                <div class="hero-fact-label">科研项目</div>
-                                <div class="hero-fact-value">主持/参与纵向项目 5 项</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <aside class="hero-side">
-                        <div class="portrait-card">
-                            <div class="portrait-frame">
-                                <img src="personal_data/portrait-20261029.jpg" alt="徐浚个人照片" width="1600" height="1600" decoding="async" fetchpriority="high">
-                            </div>
-                            <div class="portrait-note">研究方向：重型多轴运载装备电液智能控制技术（流体传动与控制）</div>
-                        </div>
-                    </aside>
                 </div>
+                <aside class="overview-stats" aria-label="学术概览">
+                    <h2 class="section-title">学术概览<span lang="en">At a glance</span></h2>
+                    <div class="figures">
+                        <a href="#research"><b>3</b> 项<span>主要研究方向</span></a>
+                        <a href="#publications" data-view="paper" title="SCI 论文 3 篇"><b>4</b> 篇<span>代表性论文</span></a>
+                        <a href="#publications" data-view="book"><b>1</b> 部<span>参编专著</span></a>
+                        <a href="html/projects.html" title="主持/参与纵向项目 5 项"><b>6</b> 项<span>科研项目<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></span></a>
+                    </div>
+                </aside>
             </div>
         </section>
 
@@ -1470,39 +138,44 @@
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <h2 class="section-title">主要研究内容</h2>
+                        <h2 class="section-title">主要研究内容<span lang="en">Research</span></h2>
+                    </div>
+                    <div class="people-controls" aria-label="研究方向翻页" hidden>
+                        <button class="people-arrow" type="button" data-target="researchTrack" data-direction="-1" aria-label="上一个研究方向"><svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
+                        <button class="people-arrow" type="button" data-target="researchTrack" data-direction="1" aria-label="下一个研究方向"><svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
                     </div>
                 </div>
 
-                <div class="research-grid">
+                <p class="research-note">重型多轴运载装备电液智能控制技术<span>（流体传动与控制）</span></p>
+                <div class="research-grid" id="researchTrack" role="group" aria-label="主要研究内容">
                     <article class="section-card">
                         <div class="section-index">01</div>
                         <div class="section-visual">
-                            <img src="personal_data/research-01-series-dual-drive-cover.png" alt="电液转向轴模块同源串联双驱调控学术封面" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
+                            <img src="assets/academic/research-01-series-dual-drive-cover.webp" alt="电液转向轴模块同源串联双驱调控学术封面" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
                         </div>
                         <h3>电液转向轴模块·同源串联双驱调控</h3>
                         <p>面向重型多轴运载装备高精度、高能效转向需求，研究多轴车辆电液转向系统构型设计、运动关系、精准控制及能效优化方法。</p>
-                        <a class="button button-primary research-more" href="html/research_sub/series-dual-drive.html">查看详情</a>
+                        <a class="button button-primary research-more" href="html/research_sub/series-dual-drive.html">查看详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a>
                     </article>
 
                     <article class="section-card">
                         <div class="section-index">02</div>
                         <div class="section-visual">
-                            <img src="personal_data/research-02-parallel-dual-drive-cover.png" alt="电液转向轴模块同源并联双驱调控学术封面" width="1681" height="936" loading="lazy" decoding="async" fetchpriority="low">
+                            <img src="assets/academic/research-02-parallel-dual-drive-cover.webp" alt="电液转向轴模块同源并联双驱调控学术封面" width="1681" height="936" loading="lazy" decoding="async" fetchpriority="low">
                         </div>
                         <h3>电液转向轴模块·同源并联双驱调控</h3>
                         <p>研究分布式重载同源双驱电液转向轴模块的构型设计、机电液耦合建模、能效机理分析及非线性节能控制，实现高精度转向与综合低能耗。</p>
-                        <a class="button button-primary research-more" href="html/research_sub/parallel-dual-drive.html">查看详情</a>
+                        <a class="button button-primary research-more" href="html/research_sub/parallel-dual-drive.html">查看详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a>
                     </article>
 
                     <article class="section-card">
                         <div class="section-index">03</div>
                         <div class="section-visual">
-                            <img src="personal_data/research-03-corner-unit-cover.png" alt="分布式重载电液角单元同源异驱能效调控概念封面" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
+                            <img src="assets/academic/research-03-corner-unit-cover.webp" alt="分布式重载电液角单元同源异驱能效调控概念封面" width="1672" height="941" loading="lazy" decoding="async" fetchpriority="low">
                         </div>
                         <h3>重载电液角单元·同源异驱能效调控</h3>
                         <p>面向下一代重型多轴车辆分布式驱控需求，研究转向/悬架同源异驱新型电液角单元以及多轴协同控制，为重型多轴车辆多模式、高精度和高能效运行提供技术基础。</p>
-                        <a class="button button-primary research-more" href="html/research_sub/corner-unit.html">查看详情</a>
+                        <a class="button button-primary research-more" href="html/research_sub/corner-unit.html">查看详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a>
                     </article>
                 </div>
             </div>
@@ -1512,20 +185,25 @@
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <h2 class="section-title">代表性论著</h2>
+                        <h2 class="section-title">代表性论著<span lang="en">Selected publications</span></h2>
                     </div>
+                    <div class="filters" role="group" aria-label="筛选论著" hidden>
+                        <button type="button" data-filter="all" aria-pressed="true">全部</button>
+                        <button type="button" data-filter="paper" aria-pressed="false">期刊论文</button>
+                        <button type="button" data-filter="book" aria-pressed="false">学术专著</button>
+                    </div>
+                    <span role="status" id="filterStatus" class="sr-only"></span>
                 </div>
-
                 <div class="pub-list">
-<article class="pub-item">
+                    <article id="work-1" class="pub-item" data-kind="paper">
                         <div class="pub-year">2026.11</div>
                         <div class="pub-cover pub-cover-a">
-                            <img class="pub-poster" src="personal_data/publication-energy-efficiency-coupling-cover.png" alt="重载车辆分布式同源双驱电液转向系统能效耦合机理论文主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
-                        </div>
+                            <a href="personal_data/publication-energy-efficiency-coupling-cover.png" class="zoom" aria-label="放大查看第1篇论文海报"><img class="pub-poster" src="assets/academic/publication-energy-efficiency-coupling-cover.webp" alt="重载车辆分布式同源双驱电液转向系统能效耦合机理论文主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
+                        <svg class="icon i-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></a></div>
                         <div class="pub-main">
                             <h3 class="pub-title">Energy-efficiency coupling mechanisms of a distributed shared-source dual-drive electrohydraulic steering system for heavy-duty vehicles</h3>
                             <p class="pub-text">重型车辆分布式同源双驱电液转向系统能效机理分析与调控</p>
-                            <p class="pub-authors">作者：杜恒 <sup>*</sup>, 孔翁睿, 徐浚, 时佳琳, 魏凌涛, 许其旭</p>
+                            <p class="pub-authors">作者：杜恒 <sup>*</sup>, 孔翁睿, <strong>徐浚</strong>, 时佳琳, 魏凌涛, 许其旭</p>
                             <dl class="pub-details" aria-label="论文信息">
                                 <div class="pub-detail pub-detail-journal"><dt>期刊：</dt><dd>Proc. Inst. Mech. Eng. Part D - J. Automob. Eng</dd></div>
                                 <div class="pub-detail"><dt>排序：</dt><dd>第三作者</dd></div>
@@ -1536,20 +214,20 @@
                             </dl>
                         </div>
                         <span class="pub-cta meta-tag">论文链接暂未提供</span>
-<aside class="pub-evaluation" aria-labelledby="coupling-evaluation-title"><h4 id="coupling-evaluation-title">重要学术评价</h4>
+                        <details class="pub-evaluation"><summary id="coupling-evaluation-title"><svg class="icon i-quote" aria-hidden="true"><use href="#i-quote"/></svg>重要学术评价<svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
 <p class="evaluation-pending">学术评价资料待补充。</p>
-</aside>
+</details>
                     </article>
 
-<article class="pub-item">
+                    <article id="work-2" class="pub-item" data-kind="paper">
                         <div class="pub-year">2026.01</div>
                         <div class="pub-cover pub-cover-a">
-                            <img class="pub-poster" src="personal_data/publication-measurement-2026-cover.png" alt="Measurement 2026智能轮胎纵向力测量论文主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
-                        </div>
+                            <a href="personal_data/publication-measurement-2026-cover.png" class="zoom" aria-label="放大查看第2篇论文海报"><img class="pub-poster" src="assets/academic/publication-measurement-2026-cover.webp" alt="Measurement 2026智能轮胎纵向力测量论文主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
+                        <svg class="icon i-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></a></div>
                         <div class="pub-main">
                             <h3 class="pub-title">Novel intelligent tire longitudinal force measurement system based on multi-granularity hierarchical collaborative networks</h3>
                             <p class="pub-text">基于多粒度分层协同网络的智能轮胎纵向力测量系统研究</p>
-                            <p class="pub-authors">作者：林杨建，陈沛扬，徐浚，章小龙<sup>*</sup>，俞建超，杜恒，李子俊</p>
+                            <p class="pub-authors">作者：林杨建，陈沛扬，<strong>徐浚</strong>，章小龙<sup>*</sup>，俞建超，杜恒，李子俊</p>
                             <dl class="pub-details" aria-label="论文信息">
                                 <div class="pub-detail pub-detail-journal"><dt>期刊：</dt><dd>Measurement</dd></div>
                                 <div class="pub-detail"><dt>排序：</dt><dd>第三作者</dd></div>
@@ -1559,8 +237,8 @@
                                 <div class="pub-detail"><dt>发表时间：</dt><dd>2026.01.11</dd></div>
                             </dl>
                         </div>
-                        <a class="button pub-cta" href="https://www.sciencedirect.com/science/article/abs/pii/S0263224126001247" target="_blank" rel="noopener noreferrer" aria-label="查看Measurement论文（新窗口打开）">论文链接</a>
-<aside class="pub-evaluation" aria-labelledby="tire-evaluation-title"><h4 id="tire-evaluation-title">重要学术评价</h4>
+                        <a class="button pub-cta" href="https://www.sciencedirect.com/science/article/abs/pii/S0263224126001247" target="_blank" rel="noopener noreferrer" aria-label="查看Measurement论文（新窗口打开）">论文链接<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                        <details class="pub-evaluation"><summary id="tire-evaluation-title"><svg class="icon i-quote" aria-hidden="true"><use href="#i-quote"/></svg>重要学术评价<small>1 条</small><svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
 <div class="pub-evaluation-body evaluation-entry" data-citation-id="A1">
   <div class="evaluation-scholars" aria-label="引用论文作者"><div class="evaluation-scholar">
     <img src="personal_data/evaluation-cai-yingfeng.jpg" alt="蔡英凤" width="72" height="72" loading="lazy" decoding="async">
@@ -1575,18 +253,18 @@
     <cite class="evaluation-source">引用论文：<a href="https://doi.org/10.1016/j.measurement.2026.123219" target="_blank" rel="noopener noreferrer">Tire slip ratio estimation using optimized in-tire PVDF sensor arrays and vehicle onboard sensors</a>，Measurement，2026。<br>引用关系来源：<a href="https://www.researchgate.net/publication/399669002_Novel_intelligent_tire_longitudinal_force_measurement_system_based_on_multi-granularity_hierarchical_collaborative_networks" target="_blank" rel="noopener noreferrer">ResearchGate引用记录</a>；原文及编号待补充。</cite>
   </div>
 </div>
-</aside>
+</details>
                     </article>
 
-<article class="pub-item">
+                    <article id="work-3" class="pub-item" data-kind="paper">
                         <div class="pub-year">2025.03</div>
                         <div class="pub-cover pub-cover-a">
-                            <img class="pub-poster" src="personal_data/publication-energy-2025-cover.png" alt="Energy 2025论文主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
-                        </div>
+                            <a href="personal_data/publication-energy-2025-cover.png" class="zoom" aria-label="放大查看第3篇论文海报"><img class="pub-poster" src="assets/academic/publication-energy-2025-cover.webp" alt="Energy 2025论文主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
+                        <svg class="icon i-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></a></div>
                         <div class="pub-main">
                             <h3 class="pub-title">Energy-Efficient Design and Power Flow Analysis of Electro-Hydraulic Steering Systems for Heavy-Duty Wheeled Vehicles Via Parameter Identification</h3>
                             <p class="pub-text">基于参数识别的重型轮式车辆电液转向系统节能设计与功率流分析</p>
-                            <p class="pub-authors">作者：徐浚，杜恒<sup>*</sup>，周时钊，魏凌涛，陈沛扬，郑于蓝</p>
+                            <p class="pub-authors">作者：<strong>徐浚</strong>，杜恒<sup>*</sup>，周时钊，魏凌涛，陈沛扬，郑于蓝</p>
                             <dl class="pub-details" aria-label="论文信息">
                                 <div class="pub-detail pub-detail-journal"><dt>期刊：</dt><dd>Energy</dd></div>
                                 <div class="pub-detail"><dt>排序：</dt><dd>第一作者</dd></div>
@@ -1596,8 +274,8 @@
                                 <div class="pub-detail"><dt>发表时间：</dt><dd>2025.05.01</dd></div>
                             </dl>
                         </div>
-                        <a class="button pub-cta" href="https://www.sciencedirect.com/science/article/pii/S0360544225012046" target="_blank" rel="noopener noreferrer" aria-label="查看Energy论文（新窗口打开）">论文链接</a>
-<aside class="pub-evaluation" aria-labelledby="energy-evaluation-title"><h4 id="energy-evaluation-title">重要学术评价</h4>
+                        <a class="button pub-cta" href="https://www.sciencedirect.com/science/article/pii/S0360544225012046" target="_blank" rel="noopener noreferrer" aria-label="查看Energy论文（新窗口打开）">论文链接<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                        <details class="pub-evaluation"><summary id="energy-evaluation-title"><svg class="icon i-quote" aria-hidden="true"><use href="#i-quote"/></svg>重要学术评价<small>3 条</small><svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
 <div class="pub-evaluation-body evaluation-entry" data-citation-id="B6">
   <div class="evaluation-scholars" aria-label="引用论文作者"><div class="evaluation-scholar">
     <img src="personal_data/evaluation-huang-minghui.jpg" alt="黄明辉" width="72" height="72" loading="lazy" decoding="async">
@@ -1631,18 +309,18 @@
     <cite class="evaluation-source">引文来源：<a href="https://www.mdpi.com/1996-1073/19/21/5040" target="_blank" rel="noopener noreferrer">Minimization of Energy Consumption in a Hydraulic Press System with Volumetric Control</a>，Energies，2026。<br>该段落中的<span class="evaluation-reference">[40]</span>为本文。</cite>
   </blockquote>
 </div>
-</aside>
+</details>
                     </article>
 
-<article class="pub-item">
+                    <article id="work-4" class="pub-item" data-kind="paper">
                         <div class="pub-year">2024.03</div>
                         <div class="pub-cover pub-cover-b">
-                            <img class="pub-poster" src="personal_data/publication-steering-control-2025-cover.png" alt="重型车辆泵控转向系统论文主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
-                        </div>
+                            <a href="personal_data/publication-steering-control-2025-cover.png" class="zoom" aria-label="放大查看第4篇论文海报"><img class="pub-poster" src="assets/academic/publication-steering-control-2025-cover.webp" alt="重型车辆泵控转向系统论文主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
+                        <svg class="icon i-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></a></div>
                         <div class="pub-main">
                             <h3 class="pub-title">High-performance steering tracking control of open circuit variable-speed pump-controlled steering system for heavy-duty vehicles based on flow nonlinearity compensation</h3>
                             <p class="pub-text">基于流量非线性补偿的重型车辆开式变速泵控制转向系统高性能转向跟踪控制</p>
-                            <p class="pub-authors">作者：林谢昭，徐浚，俞建超<sup>*</sup>，章小龙，郑于蓝，李苏，杜恒</p>
+                            <p class="pub-authors">作者：林谢昭，<strong>徐浚</strong>，俞建超<sup>*</sup>，章小龙，郑于蓝，李苏，杜恒</p>
                             <dl class="pub-details" aria-label="论文信息">
                                 <div class="pub-detail pub-detail-journal"><dt>期刊：</dt><dd>Proc. Inst. Mech. Eng. Part D - J. Automob. Eng</dd></div>
                                 <div class="pub-detail"><dt>排序：</dt><dd>第二作者</dd></div>
@@ -1652,8 +330,8 @@
                                 <div class="pub-detail"><dt>发表时间：</dt><dd>2025.07.01</dd></div>
                             </dl>
                         </div>
-                        <a class="button pub-cta" href="https://journals.sagepub.com/doi/10.1177/09544070241245176" target="_blank" rel="noopener noreferrer" aria-label="查看Journal of Automobile Engineering论文（新窗口打开）">论文链接</a>
-<aside class="pub-evaluation" aria-labelledby="steering-evaluation-title"><h4 id="steering-evaluation-title">重要学术评价</h4>
+                        <a class="button pub-cta" href="https://journals.sagepub.com/doi/10.1177/09544070241245176" target="_blank" rel="noopener noreferrer" aria-label="查看Journal of Automobile Engineering论文（新窗口打开）">论文链接<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                        <details class="pub-evaluation"><summary id="steering-evaluation-title"><svg class="icon i-quote" aria-hidden="true"><use href="#i-quote"/></svg>重要学术评价<small>2 条</small><svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
 <div class="pub-evaluation-body evaluation-entry" data-citation-id="C3">
                                 <div class="evaluation-scholars" aria-label="引用论文作者">
                                     <div class="evaluation-scholar">
@@ -1688,14 +366,14 @@
     <cite class="evaluation-source">引文来源：<a href="https://www.researchsquare.com/article/rs-4935820/v1" target="_blank" rel="noopener noreferrer">Precision Dosing Cylinder Gluing Operations Using Model Predictive Control-Enhanced Reinforcement Learning</a>，Research Square（预印本），2024。<br>预印本引文；<span class="evaluation-reference">[15]</span>为本文。</cite>
   </blockquote>
 </div>
-</aside>
+</details>
                     </article>
 
-                    <article class="pub-item">
+                    <article id="work-5" class="pub-item" data-kind="book">
                         <div class="pub-year">专著</div>
                         <div class="pub-cover pub-cover-c">
-                            <img class="pub-poster" src="personal_data/book-heavy-multi-axle-steering-poster.png" alt="重型多轴转向车辆运动控制专著主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
-                        </div>
+                            <a href="personal_data/book-heavy-multi-axle-steering-poster.png" class="zoom" aria-label="放大查看专著海报"><img class="pub-poster" src="assets/academic/book-heavy-multi-axle-steering-poster.webp" alt="重型多轴转向车辆运动控制专著主题海报" width="1055" height="1491" loading="lazy" decoding="async" fetchpriority="low">
+                        <svg class="icon i-zoom" aria-hidden="true"><use href="#i-zoom"/></svg></a></div>
                         <div class="pub-main">
                             <h3 class="pub-title">《重型多轴转向车辆运动控制》</h3>
                             <p class="pub-text">科学出版社，参编。</p>
@@ -1706,84 +384,69 @@
                                 <span class="meta-tag">参编</span>
                             </div>
                         </div>
-                        <a class="button pub-cta" href="https://www.ecsponline.com/goods.php?id=233534" target="_blank" rel="noopener noreferrer" aria-label="查看重型多轴转向车辆运动控制专著信息（新窗口打开）">专著信息</a>
+                        <a class="button pub-cta" href="https://www.ecsponline.com/goods.php?id=233534" target="_blank" rel="noopener noreferrer" aria-label="查看重型多轴转向车辆运动控制专著信息（新窗口打开）">专著信息<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                        
                     </article>
                 </div>
             </div>
         </section>
 
-        <section id="news">
-            <div class="container">
-                <div class="section-head">
-                    <div>
-                        <h2 class="section-title">近期动态</h2>
+        <section id="research-projects">
+            <div class="container projects-card">
+                        <div class="section-head projects-card-head">
+                            <h2 class="section-title">科研项目<span lang="en">Research projects</span></h2>
+                            <a class="button button-compact" href="html/projects.html">更多项目<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a>
+                        </div>
+                        <div class="item-list">
+                            <div class="item">
+                                <div class="item-title"><span class="project-date">2025.12</span> 中国科协青年科技人才培育工程博士生专项计划（主持）</div>
+                                <div class="item-text">托举学会：中国工程机械学会，中国科协，4万元</div>
+                                <details class="project-notes"><summary>个人贡献与研究内容 <svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
+                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
+                                </details>
+                            </div>
+                            <div class="item">
+                                <div class="item-title"><span class="project-date">2026.11</span> 福州大学博士生科技创新基金（主持）</div>
+                                <div class="item-text">分布式重载转向/悬架同源异驱电液角单元能效解耦机理与控制研究，4万元</div>
+                                <details class="project-notes"><summary>个人贡献与研究内容 <svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
+                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
+                                </details>
+                            </div>
+                            <div class="item">
+                                <div class="item-title"><span class="project-date">2027.01</span> 国家自然科学基金面上项目（总主笔/学生总负责）</div>
+                                <div class="item-text">多轴车辆转向/悬架同源异驱新型电液角单元设计与泛化建模控制，50万元</div>
+                                <details class="project-notes"><summary>个人贡献与研究内容 <svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
+                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
+                                </details>
+                            </div>
+                            <div class="item">
+                                <div class="item-title"><span class="project-date">2024.01</span> 国家自然科学基金面上项目（总主笔/学生总负责）</div>
+                                <div class="item-text">新泵控主驱/横拉杆辅控式多轴电液转向的精准轨迹跟踪机理与分层控制，55万元</div>
+                                <details class="project-notes"><summary>个人贡献与研究内容 <svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
+                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
+                                </details>
+                            </div>
+                            <div class="item">
+                                <div class="item-title"><span class="project-date">2023.12</span> 国家自然科学基金面上项目（参研）</div>
+                                <div class="item-text">融合液压软开关的新一源多驱型多轴转向系统节能机理与控制，55万元（全国十佳优秀结题）</div>
+                                <details class="project-notes"><summary>个人贡献与研究内容 <svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
+                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
+                                </details>
+                            </div>
+                        </div>
                     </div>
-                    <a class="button" href="html/news.html">查看全部</a>
-                </div>
-
-                <div class="news-list">
-                    <article class="news-item">
-                        <div class="news-date">2026</div>
-                        <div>
-                            <h3 class="news-title">获评福州大学十佳大学生</h3>
-                            <p class="news-text">获评福州大学十佳大学生。</p>
-                        </div>
-                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/top_student_2026.html">详情</a></div>
-                    </article>
-
-                    <article class="news-item">
-                        <div class="news-date">2025</div>
-                        <div>
-                            <h3 class="news-title">中国国际大学生创新大赛全国金奖</h3>
-                            <p class="news-text">作为负责人（排1），项目“超重载可拓展智能轴模块协同行驶技术”获全国金奖，国赛小组第1。</p>
-                        </div>
-                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/innovation_gold_2025.html">详情</a></div>
-                    </article>
-
-                    <article class="news-item">
-                        <div class="news-date">2025</div>
-                        <div>
-                            <h3 class="news-title">第十九届“挑战杯”一等奖</h3>
-                            <p class="news-text">项目“重载运输的多轴车全轮转向智能协同系统”获一等奖，为福建省理工类参赛项目（主赛道）最高奖。</p>
-                        </div>
-                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/challenge_cup_2025.html">详情</a></div>
-                    </article>
-
-                    <article class="news-item">
-                        <div class="news-date">2025</div>
-                        <div>
-                            <h3 class="news-title">入选中国科协青年科技人才培育工程博士生专项计划</h3>
-                            <p class="news-text">由中国工程机械学会托举，主持博士生专项计划。</p>
-                        </div>
-                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/young_talent_2025.html">详情</a></div>
-                    </article>
-
-                    <article class="news-item">
-                        <div class="news-date">2025</div>
-                        <div>
-                            <h3 class="news-title">获评福州大学大学生年度人物</h3>
-                            <p class="news-text">获评福州大学大学生年度人物。</p>
-                        </div>
-                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/annual_student_2025.html">详情</a></div>
-                    </article>
-
-                    <article class="news-item">
-                        <div class="news-date">2024</div>
-                        <div>
-                            <h3 class="news-title">获评福州大学十佳研究生党员</h3>
-                            <p class="news-text">获评福州大学十佳研究生党员。</p>
-                        </div>
-                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/graduate_party_member_2024.html">详情</a></div>
-                    </article>
-                </div>
-            </div>
         </section>
 
         <section id="profile">
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <h2 class="section-title">经历与荣誉</h2>
+                        <h2 class="section-title">经历与荣誉<span lang="en">Experience & honors</span></h2>
                     </div>
                 </div>
 
@@ -1792,7 +455,7 @@
                         <h3>教育经历</h3>
                         <div class="item-list education-grid">
                             <div class="item education-item">
-                                <img class="education-logo" src="personal_data/fuzhou-university-logo.webp" alt="福州大学校徽" width="64" height="64" loading="lazy" decoding="async">
+                                <img class="education-logo" src="assets/academic/fuzhou-university-logo.webp" alt="福州大学校徽" width="64" height="64" loading="lazy" decoding="async">
                                 <div class="education-copy">
                                     <div class="item-title"><span>福州大学</span> · <span>机械电子工程</span> · <span>博士研究生</span></div>
                                     <div class="item-text">2022-至今（硕博连读），导师：杜恒教授（教育部青年长江学者）</div>
@@ -1808,56 +471,9 @@
                         </div>
                     </article>
 
-                    <article class="split-card projects-card" id="research-projects">
-                        <div class="projects-card-head">
-                            <h3>科研项目</h3>
-                            <a class="button button-compact" href="html/projects.html">更多项目</a>
-                        </div>
-                        <div class="item-list">
-                            <div class="item">
-                                <div class="item-title">2025.12 · 中国科协青年科技人才培育工程博士生专项计划（主持）</div>
-                                <div class="item-text">托举学会：中国工程机械学会，中国科协，4万元</div>
-                                <div class="project-notes">
-                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
-                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="item-title">2026.11 · 福州大学博士生科技创新基金（主持）</div>
-                                <div class="item-text">分布式重载转向/悬架同源异驱电液角单元能效解耦机理与控制研究，4万元</div>
-                                <div class="project-notes">
-                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
-                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="item-title">2027.01 · 国家自然科学基金面上项目（总主笔/学生总负责）</div>
-                                <div class="item-text">多轴车辆转向/悬架同源异驱新型电液角单元设计与泛化建模控制，50万元</div>
-                                <div class="project-notes">
-                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
-                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="item-title">2024.01 · 国家自然科学基金面上项目（总主笔/学生总负责）</div>
-                                <div class="item-text">新泵控主驱/横拉杆辅控式多轴电液转向的精准轨迹跟踪机理与分层控制，55万元</div>
-                                <div class="project-notes">
-                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
-                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
-                                </div>
-                            </div>
-                            <div class="item">
-                                <div class="item-title">2023.12 · 国家自然科学基金面上项目（参研）</div>
-                                <div class="item-text">融合液压软开关的新一源多驱型多轴转向系统节能机理与控制，55万元（全国十佳优秀结题）</div>
-                                <div class="project-notes">
-                                    <p class="project-note"><strong class="project-note-contribution">【个人贡献】</strong><span>XXXXXXX</span></p>
-                                    <p class="project-note"><strong class="project-note-research">【研究内容】</strong><span>XXXXXXX</span></p>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
+                    
 
-                    <article class="split-card">
+                    <article class="split-card honors" id="honors">
                         <h3>荣誉奖励</h3>
                         <div class="item-list">
                             <div class="item">
@@ -1887,7 +503,7 @@
                         </div>
                     </article>
 
-                    <article class="split-card">
+                    <article class="split-card service" id="service">
                         <h3>学术服务</h3>
                         <div class="item-list">
                             <div class="item">
@@ -1904,11 +520,183 @@
             </div>
         </section>
 
+        <section id="news">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">近期动态<span lang="en">News</span></h2>
+                    </div>
+                    <a class="button" href="html/news.html">查看全部<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a>
+                </div>
+
+                <div class="news-list">
+                    <article class="news-item">
+                        <div class="news-date">2026</div>
+                        <div>
+                            <h3 class="news-title">获评福州大学十佳大学生</h3>
+                            <p class="news-text">获评福州大学十佳大学生。</p>
+                        </div>
+                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/top_student_2026.html">详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+                    </article>
+
+                    <article class="news-item">
+                        <div class="news-date">2025</div>
+                        <div>
+                            <h3 class="news-title">中国国际大学生创新大赛全国金奖</h3>
+                            <p class="news-text">作为负责人（排1），项目“超重载可拓展智能轴模块协同行驶技术”获全国金奖，国赛小组第1。</p>
+                        </div>
+                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/innovation_gold_2025.html">详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+                    </article>
+
+                    <article class="news-item">
+                        <div class="news-date">2025</div>
+                        <div>
+                            <h3 class="news-title">第十九届“挑战杯”一等奖</h3>
+                            <p class="news-text">项目“重载运输的多轴车全轮转向智能协同系统”获一等奖，为福建省理工类参赛项目（主赛道）最高奖。</p>
+                        </div>
+                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/challenge_cup_2025.html">详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+                    </article>
+
+                    <article class="news-item">
+                        <div class="news-date">2025</div>
+                        <div>
+                            <h3 class="news-title">入选中国科协青年科技人才培育工程博士生专项计划</h3>
+                            <p class="news-text">由中国工程机械学会托举，主持博士生专项计划。</p>
+                        </div>
+                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/young_talent_2025.html">详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+                    </article>
+
+                    <article class="news-item">
+                        <div class="news-date">2025</div>
+                        <div>
+                            <h3 class="news-title">获评福州大学大学生年度人物</h3>
+                            <p class="news-text">获评福州大学大学生年度人物。</p>
+                        </div>
+                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/annual_student_2025.html">详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+                    </article>
+
+                    <article class="news-item">
+                        <div class="news-date">2024</div>
+                        <div>
+                            <h3 class="news-title">获评福州大学十佳研究生党员</h3>
+                            <p class="news-text">获评福州大学十佳研究生党员。</p>
+                        </div>
+                        <div class="news-actions"><a class="button button-compact" href="html/news_sub/graduate_party_member_2024.html">详情<svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="advisors">
+            <div class="container">
+                <div class="section-head people-section-head">
+                    <div class="people-heading-copy">
+                        <h2 class="section-title">指导老师<span lang="en">Advisors</span></h2>
+                        <p class="section-desc">可左右滑动查看更多人员</p>
+                    </div>
+                    <div class="people-controls" aria-label="指导老师列表翻页">
+                        <button class="people-arrow" type="button" data-carousel-button data-target="advisorTrack" data-direction="-1" aria-label="向左查看指导老师"><svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
+                        <button class="people-arrow" type="button" data-carousel-button data-target="advisorTrack" data-direction="1" aria-label="向右查看指导老师"><svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <div class="people-slider">
+                    <div class="people-track" id="advisorTrack" tabindex="0" aria-label="指导老师列表，可横向滑动">
+                        <article class="person-card advisor-card">
+                            <div class="person-photo"><img src="assets/academic/advisor-du-heng.webp" alt="杜恒" width="1086" height="1448" loading="lazy" decoding="async"></div>
+                            <div class="person-content">
+                                <h3 class="person-name">杜恒</h3>
+                                <p class="person-role">福州大学教授 · 博士生导师</p>
+                                <p class="person-intro">国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。</p>
+                                <a class="person-link" href="https://jxxy.fzu.edu.cn/info/1391/11651.htm" target="_blank" rel="noopener noreferrer">导师详情<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="person-card advisor-card">
+                            <div class="person-photo"><img src="personal_data/advisor-wei-lingtao.png" alt="魏凌涛" width="294" height="412" loading="lazy" decoding="async"></div>
+                            <div class="person-content">
+                                <h3 class="person-name">魏凌涛</h3>
+                                <p class="person-role">福州大学副教授 · 硕士生导师</p>
+                                <p class="person-intro">新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。</p>
+                                <a class="person-link" href="https://jxxy.fzu.edu.cn/info/1400/11794.htm" target="_blank" rel="noopener noreferrer">导师详情<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                            </div>
+                        </article>
+                        <article class="person-card advisor-card">
+                            <div class="person-photo"><img class="portrait-align-top" src="personal_data/advisor-guo-rui.png?v=20261016" alt="郭锐" width="244" height="298" loading="lazy" decoding="async"></div>
+                            <div class="person-content">
+                                <h3 class="person-name">郭锐</h3>
+                                <p class="person-role">燕山大学教授 · 博士生导师</p>
+                                <p class="person-intro">机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。</p>
+                                <a class="person-link" href="https://web.ysu.edu.cn/GR/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">导师详情<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="team">
+            <div class="container">
+                <div class="section-head people-section-head">
+                    <div class="people-heading-copy">
+                        <h2 class="section-title">团队人员<span lang="en">Team members</span></h2>
+                        <p class="section-desc">可左右滑动查看更多人员</p>
+                    </div>
+                    <div class="people-controls" aria-label="团队人员列表翻页">
+                        <button class="people-arrow" type="button" data-carousel-button data-target="teamTrack" data-direction="-1" aria-label="向左查看团队人员"><svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
+                        <button class="people-arrow" type="button" data-carousel-button data-target="teamTrack" data-direction="1" aria-label="向右查看团队人员"><svg class="icon i-next" aria-hidden="true"><use href="#i-next"/></svg></button>
+                    </div>
+                </div>
+                <div class="people-slider">
+                    <div class="people-track" id="teamTrack" tabindex="0" aria-label="团队人员列表，可横向滑动">
+                        <article class="person-card">
+                            <div class="person-photo"><img src="personal_data/team-xu-qixu.png" alt="许其旭" width="294" height="412" loading="lazy" decoding="async"></div>
+                            <div class="person-content">
+                                <h3 class="person-name">许其旭</h3>
+                                <p class="person-role">团队成员</p>
+                                <p class="person-intro" hidden>个人照片与简介待补充。</p>
+                            </div>
+                        </article>
+                        <article class="person-card">
+                            <div class="person-photo"><img class="portrait-align-top" src="assets/academic/team-kong-wengrui.webp" alt="孔翁睿" width="1024" height="1536" loading="lazy" decoding="async"></div>
+                            <div class="person-content">
+                                <h3 class="person-name">孔翁睿</h3>
+                                <p class="person-role">团队成员</p>
+                                <p class="person-intro" hidden>个人照片与简介待补充。</p>
+                            </div>
+                        </article>
+                        <article class="person-card">
+                            <div class="person-photo"><img src="assets/academic/team-shi-jialin.webp" alt="时佳琳" width="2029" height="2706" loading="lazy" decoding="async"></div>
+                            <div class="person-content">
+                                <h3 class="person-name">时佳琳</h3>
+                                <p class="person-role">团队成员</p>
+                                <p class="person-intro" hidden>个人照片与简介待补充。</p>
+                            </div>
+                        </article>
+                        <article class="person-card">
+                            <div class="person-photo"><img src="assets/academic/team-shi-yujin.webp" alt="施宇晋" width="1024" height="1536" loading="lazy" decoding="async"></div>
+                            <div class="person-content">
+                                <h3 class="person-name">施宇晋</h3>
+                                <p class="person-role">团队成员</p>
+                                <p class="person-intro" hidden>个人照片与简介待补充。</p>
+                            </div>
+                        </article>
+                        <article class="person-card">
+                            <div class="person-photo"><img src="assets/academic/team-he-zhenyu.webp" alt="何震宇" width="1254" height="1254" loading="lazy" decoding="async"></div>
+                            <div class="person-content">
+                                <h3 class="person-name">何震宇</h3>
+                                <p class="person-role">团队成员</p>
+                                <p class="person-intro" hidden>个人照片与简介待补充。</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="contact">
             <div class="container">
                 <div class="section-head">
                     <div>
-                        <h2 class="section-title">联系方式</h2>
+                        <h2 class="section-title">联系方式<span lang="en">Contact</span></h2>
                     </div>
                 </div>
 
@@ -1930,12 +718,11 @@
                             </div>
                             <div class="contact-item">
                                 <div class="contact-label">电话</div>
-                                <!-- TODO: Confirm whether to publish phone number -->
                                 <div class="contact-value">暂不公开</div>
                             </div>
                             <div class="contact-item">
                                 <div class="contact-label">邮箱</div>
-                                <div class="contact-value"><a href="mailto:xujun_fzu@126.com">xujun_fzu@126.com</a></div>
+                                <div class="contact-value"><a href="mailto:xujun_fzu@126.com">xujun_fzu@126.com</a><button type="button" class="copy-mail" aria-label="复制邮箱地址" title="复制邮箱地址" hidden><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copyResult" role="status"></span></div>
                             </div>
                         </div>
                     </article>
@@ -1943,7 +730,6 @@
                     <article class="contact-card">
                         <h3>相关链接</h3>
                         <div class="link-list">
-                            <!-- TODO: GitHub URL -->
                             <div class="link-item">
                                 代码仓库
                                 <span>链接待补充</span>
@@ -1951,130 +737,25 @@
                             <a class="link-item" href="https://orcid.org/0009-0004-7286-7874" target="_blank" rel="noopener noreferrer">
                                 ORCID
                                 <span>0009-0004-7286-7874</span>
-                            </a>
+                            <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                             <a class="link-item" href="html/news.html">
                                 动态归档
                                 <span>完整时间线</span>
-                            </a>
+                            <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                             <a class="link-item" href="html/stats.html">
                                 站点统计
                                 <span>站点运行数据</span>
-                            </a>
+                            <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                             <a class="link-item" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=yvkBtS8AAAAJ&amp;view_op=list_works&amp;gmla=AKCpqFywMUffw8xG1fZyqmGI-X6ansnMcGqq_-qfeXvlhIMXl7chMWaMCqBZvQQBIVzCQY6U9327h0tcYP_5LuOKNOJEAdYZxYh2Dk6OfAaX6wMJMOKzyWSHOA361BY_C09B" target="_blank" rel="noopener noreferrer">
                                 谷歌学术平台
                                 <span>Google Scholar</span>
-                            </a>
+                            <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                             <a class="link-item" href="https://www.researchgate.net/profile/Jun-Xu-169?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">
                                 研究之家平台
                                 <span>ResearchGate</span>
-                            </a>
+                            <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                         </div>
                     </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="advisors">
-            <div class="container">
-                <div class="section-head people-section-head">
-                    <div class="people-heading-copy">
-                        <h2 class="section-title">指导老师</h2>
-                        <p class="section-desc">可左右滑动查看更多人员</p>
-                    </div>
-                    <div class="people-controls" aria-label="指导老师列表翻页">
-                        <button class="people-arrow" type="button" data-carousel-button data-target="advisorTrack" data-direction="-1" aria-label="向左查看指导老师">‹</button>
-                        <button class="people-arrow" type="button" data-carousel-button data-target="advisorTrack" data-direction="1" aria-label="向右查看指导老师">›</button>
-                    </div>
-                </div>
-                <div class="people-slider">
-                    <div class="people-track" id="advisorTrack" tabindex="0" aria-label="指导老师列表，可横向滑动">
-                        <article class="person-card advisor-card">
-                            <div class="person-photo"><img src="personal_data/advisor-du-heng.png" alt="杜恒" width="1086" height="1448" loading="lazy" decoding="async"></div>
-                            <div class="person-content">
-                                <h3 class="person-name">杜恒</h3>
-                                <p class="person-role">福州大学教授 · 博士生导师</p>
-                                <p class="person-intro">国家级青年人才，研究方向为重型车辆智能转向与无人驾驶、重大装备智能液压元件与系统、重载机器人及高端机电液装备智能控制。</p>
-                                <a class="person-link" href="https://jxxy.fzu.edu.cn/info/1391/11651.htm" target="_blank" rel="noopener noreferrer">导师详情</a>
-                            </div>
-                        </article>
-                        <article class="person-card advisor-card">
-                            <div class="person-photo"><img src="personal_data/advisor-wei-lingtao.png" alt="魏凌涛" width="294" height="412" loading="lazy" decoding="async"></div>
-                            <div class="person-content">
-                                <h3 class="person-name">魏凌涛</h3>
-                                <p class="person-role">福州大学副教授 · 硕士生导师</p>
-                                <p class="person-intro">新能源与车辆工程系教师，研究方向为车辆动力学、线控底盘设计与车辆智能化，重点开展域控制器、横纵向稳定性控制及规划控制研究。</p>
-                                <a class="person-link" href="https://jxxy.fzu.edu.cn/info/1400/11794.htm" target="_blank" rel="noopener noreferrer">导师详情</a>
-                            </div>
-                        </article>
-                        <article class="person-card advisor-card">
-                            <div class="person-photo"><img class="portrait-align-top" src="personal_data/advisor-guo-rui.png?v=20261016" alt="郭锐" width="244" height="298" loading="lazy" decoding="async"></div>
-                            <div class="person-content">
-                                <h3 class="person-name">郭锐</h3>
-                                <p class="person-role">燕山大学教授 · 博士生导师</p>
-                                <p class="person-intro">机械电子工程机电控制工程系主任，研究方向为特大运载机器人、智能电液诊断及机电装备电液控制系统可靠性。</p>
-                                <a class="person-link" href="https://web.ysu.edu.cn/GR/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">导师详情</a>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="team">
-            <div class="container">
-                <div class="section-head people-section-head">
-                    <div class="people-heading-copy">
-                        <h2 class="section-title">团队人员</h2>
-                        <p class="section-desc">可左右滑动查看更多人员</p>
-                    </div>
-                    <div class="people-controls" aria-label="团队人员列表翻页">
-                        <button class="people-arrow" type="button" data-carousel-button data-target="teamTrack" data-direction="-1" aria-label="向左查看团队人员">‹</button>
-                        <button class="people-arrow" type="button" data-carousel-button data-target="teamTrack" data-direction="1" aria-label="向右查看团队人员">›</button>
-                    </div>
-                </div>
-                <div class="people-slider">
-                    <div class="people-track" id="teamTrack" tabindex="0" aria-label="团队人员列表，可横向滑动">
-                        <article class="person-card">
-                            <div class="person-photo"><img src="personal_data/team-xu-qixu.png" alt="许其旭" width="294" height="412" loading="lazy" decoding="async"></div>
-                            <div class="person-content">
-                                <h3 class="person-name">许其旭</h3>
-                                <p class="person-role">团队成员</p>
-                                <p class="person-intro">个人照片与简介待补充。</p>
-                            </div>
-                        </article>
-                        <article class="person-card">
-                            <div class="person-photo"><img class="portrait-align-top" src="personal_data/team-kong-wengrui.png" alt="孔翁睿" width="1024" height="1536" loading="lazy" decoding="async"></div>
-                            <div class="person-content">
-                                <h3 class="person-name">孔翁睿</h3>
-                                <p class="person-role">团队成员</p>
-                                <p class="person-intro">个人照片与简介待补充。</p>
-                            </div>
-                        </article>
-                        <article class="person-card">
-                            <div class="person-photo"><img src="personal_data/team-shi-jialin.png" alt="时佳琳" width="2029" height="2706" loading="lazy" decoding="async"></div>
-                            <div class="person-content">
-                                <h3 class="person-name">时佳琳</h3>
-                                <p class="person-role">团队成员</p>
-                                <p class="person-intro">个人照片与简介待补充。</p>
-                            </div>
-                        </article>
-                        <article class="person-card">
-                            <div class="person-photo"><img src="personal_data/team-shi-yujin.png" alt="施宇晋" width="1024" height="1536" loading="lazy" decoding="async"></div>
-                            <div class="person-content">
-                                <h3 class="person-name">施宇晋</h3>
-                                <p class="person-role">团队成员</p>
-                                <p class="person-intro">个人照片与简介待补充。</p>
-                            </div>
-                        </article>
-                        <article class="person-card">
-                            <div class="person-photo"><img src="personal_data/team-he-zhenyu.png" alt="何震宇" width="1254" height="1254" loading="lazy" decoding="async"></div>
-                            <div class="person-content">
-                                <h3 class="person-name">何震宇</h3>
-                                <p class="person-role">团队成员</p>
-                                <p class="person-intro">个人照片与简介待补充。</p>
-                            </div>
-                        </article>
-                    </div>
                 </div>
             </div>
         </section>
@@ -2087,84 +768,11 @@
             <div class="footer-skyline-art" role="img" aria-label="福州大学校园建筑线稿"></div>
         </div>
     </footer>
-
-    <script>
-        (function () {
-            const toggle = document.getElementById("navToggle");
-            const nav = document.getElementById("siteNav");
-            if (!toggle || !nav) return;
-
-            toggle.addEventListener("click", function () {
-                nav.classList.toggle("open");
-            });
-
-            nav.querySelectorAll("a").forEach(function (link) {
-                link.addEventListener("click", function () {
-                    nav.classList.remove("open");
-                });
-            });
-        })();
-
-        (function () {
-            const tracks = document.querySelectorAll(".people-track");
-
-            function updateButtons(track) {
-                const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-                document.querySelectorAll('[data-target="' + track.id + '"]').forEach(function (button) {
-                    const direction = Number(button.dataset.direction);
-                    button.disabled = direction < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= maxScroll - 2;
-                });
-            }
-
-            document.querySelectorAll("[data-carousel-button]").forEach(function (button) {
-                button.addEventListener("click", function () {
-                    const track = document.getElementById(button.dataset.target);
-                    if (!track) return;
-                    const direction = Number(button.dataset.direction);
-                    track.scrollBy({ left: direction * Math.max(220, track.clientWidth * 0.82), behavior: "smooth" });
-                });
-            });
-
-            tracks.forEach(function (track) {
-                let dragging = false;
-                let startX = 0;
-                let startScroll = 0;
-
-                track.addEventListener("pointerdown", function (event) {
-                    if (event.pointerType !== "mouse" || event.button !== 0) return;
-                    dragging = true;
-                    startX = event.clientX;
-                    startScroll = track.scrollLeft;
-                    track.setPointerCapture(event.pointerId);
-                });
-
-                track.addEventListener("pointermove", function (event) {
-                    if (!dragging) return;
-                    track.scrollLeft = startScroll - (event.clientX - startX);
-                });
-
-                function stopDragging(event) {
-                    if (!dragging) return;
-                    dragging = false;
-                    if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId);
-                }
-
-                track.addEventListener("pointerup", stopDragging);
-                track.addEventListener("pointercancel", stopDragging);
-                track.addEventListener("scroll", function () { updateButtons(track); }, { passive: true });
-                track.addEventListener("keydown", function (event) {
-                    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-                    event.preventDefault();
-                    track.scrollBy({ left: event.key === "ArrowLeft" ? -256 : 256, behavior: "smooth" });
-                });
-
-                updateButtons(track);
-                if ("ResizeObserver" in window) {
-                    new ResizeObserver(function () { updateButtons(track); }).observe(track);
-                }
-            });
-        })();
-    </script>
+    <a class="back-top" href="#overview" aria-label="返回顶部" hidden><svg class="icon i-up" aria-hidden="true"><use href="#i-up"/></svg></a>
+    <dialog id="poster" aria-label="论著海报预览">
+        <button type="button" class="close-poster" aria-label="关闭海报"><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <img alt="">
+    </dialog>
     <script src="js/visit-tracker.js" defer></script>
 </body>
 </html>

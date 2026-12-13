@@ -1,0 +1,195 @@
+(() => {
+  "use strict";
+  const $ = (selector, parent = document) => parent.querySelector(selector);
+  const all = (selector, parent = document) => Array.from(parent.querySelectorAll(selector));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Navigation and reading progress
+  const header = $(".site-header");
+  const nav = $("#siteNav");
+  const toggle = $("#navToggle");
+  const navLinks = all("a", nav);
+  const sections = navLinks.map(link => $(link.hash));
+  const progress = $(".scroll-progress");
+  const topLink = $(".back-top");
+  const setOpen = open => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "关闭导航" : "打开导航");
+    nav.classList.toggle("open", open);
+  };
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  header.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("pointerdown", e => { if (!header.contains(e.target)) setOpen(false); });
+  header.addEventListener("focusout", e => { if (!header.contains(e.relatedTarget)) setOpen(false); });
+  matchMedia("(min-width: 1081px)").addEventListener("change", () => setOpen(false));
+
+  let ticking = false;
+  let previous = -1;
+  function syncNavigation() {
+    ticking = false;
+    const maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const edge = header.offsetHeight + Math.min(100, innerHeight * .16);
+    const fraction = Math.max(0, Math.min(1, scrollY / maxY));
+    let index = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= edge) index = i; });
+    if (fraction >= .999) index = navLinks.length - 1;
+    if (index !== previous) {
+      navLinks[previous]?.removeAttribute("aria-current");
+      navLinks[index].setAttribute("aria-current", "location");
+      previous = index;
+    }
+    progress.style.transform = "scaleX(" + fraction + ")";
+    topLink.hidden = scrollY < innerHeight;
+  }
+  const schedule = () => {
+    if (!ticking) requestAnimationFrame(syncNavigation);
+    ticking = true;
+  };
+  window.addEventListener("scroll", schedule, {passive: true});
+  window.addEventListener("resize", schedule);
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
+  syncNavigation();
+
+  // The three hotspots are alternatives to the regular research links.
+  const hero = $(".hero");
+  const vehicle = $(".vehicle");
+  const points = all(".point");
+  function selectPoint(active) {
+    for (const point of points) {
+      point.classList.toggle("active", point === active);
+      $(".beacon",point).setAttribute("aria-expanded", String(point === active));
+    }
+  }
+  points.forEach(point => {
+    const beacon = $(".beacon", point);
+    point.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") selectPoint(point); });
+    point.addEventListener("pointerleave", e => {
+      if (e.pointerType === "mouse" && !point.contains(document.activeElement)) selectPoint(null);
+    });
+    point.addEventListener("focusin", () => selectPoint(point));
+    point.addEventListener("focusout", e => { if (!point.contains(e.relatedTarget)) selectPoint(null); });
+    beacon.addEventListener("click", () => { selectPoint(point); $(".callout",point).focus({preventScroll:true}); });
+  });
+  document.addEventListener("pointerdown", e => { if (!e.target.closest(".point")) selectPoint(null); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (nav.classList.contains("open")) { setOpen(false); toggle.focus(); }
+    const active = $(".point.active");
+    if (active) {
+      if (active.contains(document.activeElement)) $(".beacon",active).focus({preventScroll:true});
+      selectPoint(null);
+    }
+  });
+  hero.addEventListener("pointermove", e => {
+    if (reduce.matches || e.pointerType !== "mouse" || innerWidth < 900 || e.target.closest(".point")) return;
+    const rect = hero.getBoundingClientRect();
+    vehicle.style.setProperty("--x", ((e.clientX - rect.left) / rect.width - .5) * 15 + "px");
+    vehicle.style.setProperty("--y", ((e.clientY - rect.top) / rect.height - .5) * 11 + "px");
+  });
+  hero.addEventListener("pointerleave", () => { vehicle.style.removeProperty("--x"); vehicle.style.removeProperty("--y"); });
+
+  // Filters and deep links to evaluations
+  const works = all(".pub-item");
+  const filters = all("[data-filter]");
+  function filterWorks(kind) {
+    filters.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.filter === kind)));
+    works.forEach(work => { work.hidden = kind !== "all" && work.dataset.kind !== kind; });
+    $("#filterStatus").textContent = "显示 " + works.filter(w => !w.hidden).length + " 项论著";
+    schedule();
+  }
+  $(".filters").hidden = false;
+  filters.forEach(btn => btn.addEventListener("click", () => filterWorks(btn.dataset.filter)));
+  all('a[href="#publications"]').forEach(link => link.addEventListener("click", () => filterWorks(link.dataset.view || "all")));
+  function openAnchor() {
+    const target = document.getElementById(location.hash.slice(1));
+    const work = target?.closest(".pub-item");
+    if (!work) return;
+    if (work.hidden) filterWorks("all");
+    const detail = target.closest("details");
+    if (detail) detail.open = true;
+    target.scrollIntoView({block:"start"});
+  }
+  window.addEventListener("hashchange", openAnchor);
+  openAnchor();
+
+  // Load the full resolution original only when the reader requests a preview.
+  const modal = $("#poster");
+  const poster = $("img",modal);
+  if (modal.showModal) {
+    all(".zoom").forEach(link => link.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const thumb = $("img",link);
+      poster.alt = thumb.alt;
+      poster.src = thumb.src;
+      modal.showModal();
+      const full = new Image();
+      full.onload = () => { if (modal.open && poster.src === thumb.src) poster.src = full.src; };
+      full.src = link.href;
+    }));
+    $(".close-poster").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+  }
+
+  // Native horizontal scroll with snap, arrow keys, and pointer dragging.
+  for (const track of all(".people-track, .research-grid")) {
+    const buttons = all('[data-target="' + track.id + '"]');
+    const controls = buttons[0].parentElement;
+    const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
+    function refresh() {
+      const max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max < 2;
+      track.classList.toggle("can-slide", !controls.hidden);
+      track.tabIndex = controls.hidden ? -1 : 0;
+      buttons[0].disabled = track.scrollLeft <= 2;
+      buttons[1].disabled = track.scrollLeft >= max - 2;
+    }
+    buttons.forEach(b => b.addEventListener("click", () => track.scrollBy({left: Number(b.dataset.direction) * step()})));
+    track.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      track.scrollBy({left: (e.key === "ArrowLeft" ? -1 : 1) * step()});
+    });
+    let drag;
+    track.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || controls.hidden || e.target.closest("a,button")) return;
+      drag = {x:e.clientX, left:track.scrollLeft};
+      track.setPointerCapture(e.pointerId);
+      track.classList.add("dragging");
+    });
+    track.addEventListener("pointermove", e => { if (drag) track.scrollLeft = drag.left + drag.x - e.clientX; });
+    track.addEventListener("lostpointercapture", () => {
+      drag = null;
+      track.classList.remove("dragging");
+    });
+    track.addEventListener("scroll", refresh, {passive:true});
+    if ("ResizeObserver" in window) new ResizeObserver(refresh).observe(track);
+    else window.addEventListener("resize", refresh);
+    refresh();
+  }
+
+  const copy = $(".copy-mail");
+  if (navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    let timer;
+    copy.addEventListener("click", async () => {
+      const status = $("#copyResult");
+      try {
+        await navigator.clipboard.writeText($('a[href^="mailto:"]').textContent.trim());
+        status.textContent = "已复制";
+      } catch { status.textContent = "请手动复制"; }
+      clearTimeout(timer);
+      timer = setTimeout(() => { status.textContent = ""; }, 2400);
+    });
+  }
+  if (!reduce.matches && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const {target,isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("arriving");
+        observer.unobserve(target);
+      }
+    },{rootMargin: "0px 0px -32px"});
+    all(".section-head,.section-card,.pub-item,.education-grid,.people-slider").forEach(t => observer.observe(t));
+  }
+})();
