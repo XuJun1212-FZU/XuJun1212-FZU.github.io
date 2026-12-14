@@ -555,6 +555,10 @@ html:has(dialog[open]) { overflow: hidden }
     .education-item + .education-item { padding: 0 10px }
     .education-copy .item-text { text-wrap: balance }
 }
+@media (min-width:741px) and (max-width:1080px) {
+    /* Reserve the full width of the name and its positioned affiliation. */
+    .hero-copy { min-width: calc(var(--portrait) + 230px) }
+}
 @media (max-width:970px) {
     .hero-panel { gap: 16px }
     .film-links a { gap: .36em; letter-spacing: 0 }
