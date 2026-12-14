@@ -121,6 +121,8 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
     mask-composite: intersect;
 }
 .film-scene video { display: block; width: 100%; height: 100%; object-fit: contain }
+.film-scene video.awaiting-input { opacity: 0 }
+.film-scene video::-webkit-media-controls-start-playback-button { display: none }
 .film-stage::after {
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(90deg,#051d40ef, #072550d9 24%, #06234db8 max(36%,430px), transparent 57%),
@@ -166,20 +168,9 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
 .primary:is(:hover,:focus-visible) { background: #247dff }
 .secondary:is(:hover,:focus-visible) { background: #ffffff21; border-color: #c0dfff }
 .hero-film { display: flex; justify-content: space-between; align-items: center }
-.film-overlay { display: flex; align-items: center; gap: 18px }
-.film-caption { display: flex; align-items: center; gap: 13px; font-size: clamp(13px,1.05vw,15px); letter-spacing: .055em; text-shadow: 0 1px 5px #0009 }
+.film-caption { display: flex; align-items: center; gap: 13px; min-height: 44px; font-size: clamp(13px,1.05vw,15px); letter-spacing: .055em; text-shadow: 0 1px 5px #0009 }
 .film-caption span { color: #9ddfff; font-size: .86em; letter-spacing: .08em; line-height: 1.1; border-right: 1px solid #a6c9df91; padding-right: 13px }
 .film-caption b { font-weight: 500 }
-.film-toggle {
-    pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px;
-    border-radius: 50%; transition: transform var(--motion); outline-offset: 0;
-}
-.film-toggle svg { width: 34px; height: 34px; fill: white }
-.film-toggle circle { fill: #02163070; stroke: #ffffff60; stroke-width: 1.5 }
-.film-toggle .film-progress { stroke: #91e3ff; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; transform-origin: center; transform: rotate(-90deg) }
-.film-toggle .film-pause,.film-toggle.playing .film-play { display: none }
-.film-toggle.playing .film-pause { display: block }
-.film-toggle:is(:hover,:focus-visible) { transform: scale(1.08) }
 .film-links { display: flex; align-items: center; gap: clamp(26px,2.7vw,42px) }
 .film-links a {
     display: flex; align-items: center; justify-content: center; gap: .59em; position: relative;
@@ -573,7 +564,6 @@ html:has(dialog[open]) { overflow: hidden }
     .film-links a { gap: .36em; letter-spacing: 0 }
     .film-caption { gap: 9px }
     .film-caption span { padding-right: 9px }
-    .film-overlay { gap: 10px }
 }
 @media (max-width:840px) {
     .hero-panel { min-height: 0; padding-block: 36px 10px; gap: 0 }
@@ -585,7 +575,6 @@ html:has(dialog[open]) { overflow: hidden }
         --ends: linear-gradient(180deg,transparent,#000a 14%,#000 28%,#000 78%,#000c 88%,transparent);
     }
     .film-stage::after { background: linear-gradient(0deg,#011631 0%,transparent 100px, transparent 46vw, #041e43dc calc(48vw + 88px)) }
-    .film-overlay { justify-content: space-between }
     .film-links { gap: 0; justify-content: space-between }
     .film-links a + a::before { display: none }
     .film-links a { font-size: clamp(11px,3.18vw,14px) }

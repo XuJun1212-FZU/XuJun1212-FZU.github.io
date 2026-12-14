@@ -9,11 +9,11 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="personal_data/portrait-20261029.jpg" type="image/jpeg">
     <link rel="preload" as="image" href="assets/academic/heavy-haul.webp" type="image/webp">
-    <link rel="stylesheet" href="assets/academic/home.css?v=panorama1">
-    <script src="js/academic-home.js?v=haul1" defer></script>
+    <link rel="stylesheet" href="assets/academic/home.css?v=autoplay1">
+    <script src="js/academic-home.js?v=autoplay1" defer></script>
     <noscript>
         <style>
-            .film-overlay, .people-controls, .nav-toggle, .close-contact { display: none }
+            .film-caption, .people-controls, .nav-toggle, .close-contact { display: none }
             #contactDetails { display: block; position: static; max-height: none; box-shadow: none }
             @media (max-width: 1080px) {
                 .site-header { position: relative }
@@ -75,7 +75,7 @@
             <div class="hero">
                 <div class="film-stage">
                     <div class="film-scene">
-                        <video id="haul-film" width="1280" height="720" muted playsinline loop preload="none"
+                        <video id="haul-film" width="1280" height="720" autoplay muted playsinline loop preload="auto" disablepictureinpicture
                                poster="assets/academic/heavy-haul.webp" src="assets/academic/heavy-haul.mp4"
                                aria-label="重型多轴运载装备三维演示，含高原风电叶片转运、多轴底盘特写、国防后勤保障和大型反应塔转运">
                             <a href="assets/academic/heavy-haul.mp4">观看重型多轴运载装备三维演示</a>
@@ -106,18 +106,7 @@
                             <a href="html/research_sub/parallel-dual-drive.html" aria-label="电液转向轴模块·同源并联双驱调控">同源并联双驱<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                             <a href="html/research_sub/corner-unit.html" aria-label="重载电液角单元·同源异驱能效调控">同源异驱调控<svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                         </div>
-                        <div class="film-overlay">
-                            <span class="film-caption"><span>三维演示</span><b>高原风电叶片转运</b></span>
-                            <button type="button" class="film-toggle" aria-controls="haul-film" aria-label="播放演示" hidden>
-                                <svg viewBox="0 0 40 40" aria-hidden="true">
-                                    <circle cx="20" cy="20" r="18"/>
-                                    <circle class="film-progress" cx="20" cy="20" r="18" pathLength="1"/>
-                                    <path class="film-play" d="M16 12.5 27.8 20 16 27.5Z"/>
-                                    <path class="film-pause" d="M14.5 13h4v14h-4zm7 0h4v14h-4z"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <noscript><a href="assets/academic/heavy-haul.mp4">观看三维演示</a></noscript>
+                        <span class="film-caption"><span>三维演示</span><b>高原风电叶片转运</b></span>
                     </div>
                 </div>
             </div>

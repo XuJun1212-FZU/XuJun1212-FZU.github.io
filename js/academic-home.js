@@ -58,11 +58,9 @@
     }
   });
 
-  // Keep the silent loop in view and respect a deliberate pause.
+  // Autoplay inline and suspend decoding while the hero is out of view.
   const film = $("#haul-film");
-  const filmButton = $(".film-toggle");
   const chapter = $(".film-caption b");
-  const ring = $(".film-progress");
   const chapters = [
     [0, "高原风电叶片转运"],
     [3.24, "多轴协同转向与悬架联动"],
@@ -70,52 +68,41 @@
     [7.08, "大型化工反应塔转运"],
     [9.8, "高原风电叶片转运"]
   ];
-  let wantsPlayback = !reduce.matches;
+  const retryEvents = ["touchend", "click", "keydown"];
   let visible = !("IntersectionObserver" in window);
-  let animation = 0;
-  film.controls = false;
   film.muted = true;
-  filmButton.hidden = false;
 
-  function updateFilm() {
-    const time = film.currentTime;
-    const [, label] = chapters.filter(([start]) => start <= time).pop();
+  function updateCaption() {
+    const [, label] = chapters.filter(([start]) => start <= film.currentTime).pop();
     if (chapter.textContent !== label) chapter.textContent = label;
-    ring.style.strokeDashoffset = String(1 - time / (film.duration || 10));
-    if (!film.paused) animation = requestAnimationFrame(updateFilm);
   }
-  function syncFilm() {
-    const playing = !film.paused;
-    filmButton.classList.toggle("playing", playing);
-    filmButton.setAttribute("aria-label", playing ? "暂停演示" : "播放演示");
-    cancelAnimationFrame(animation);
-    updateFilm();
+  function stopRetrying() {
+    retryEvents.forEach(type => document.removeEventListener(type, playInView, true));
+    film.classList.remove("awaiting-input");
   }
   function playInView() {
-    if (wantsPlayback && visible && !document.hidden) {
-      film.play().catch(syncFilm);
-    } else {
+    if (!visible || document.hidden) {
       film.pause();
+      return;
     }
+    if (!film.paused || film.error) return;
+    film.play().catch(error => {
+      if (error.name !== "NotAllowedError" || !film.paused) return;
+      // Some mobile browsers require a gesture even for silent video.
+      film.classList.add("awaiting-input");
+      retryEvents.forEach(type => document.addEventListener(type, playInView, { capture: true, passive: true }));
+    });
   }
   function stillFrame() {
-    filmButton.hidden = true;
+    stopRetrying();
     film.hidden = true;
     chapter.textContent = chapters[0][1];
-    cancelAnimationFrame(animation);
   }
   film.addEventListener("error", stillFrame);
-  film.addEventListener("play", syncFilm);
-  film.addEventListener("pause", syncFilm);
-  filmButton.addEventListener("click", () => {
-    wantsPlayback = film.paused;
-    playInView();
-  });
+  film.addEventListener("playing", stopRetrying);
+  film.addEventListener("timeupdate", updateCaption);
   document.addEventListener("visibilitychange", playInView);
-  reduce.addEventListener("change", () => {
-    wantsPlayback = !reduce.matches;
-    playInView();
-  });
+  window.addEventListener("pageshow", playInView);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
