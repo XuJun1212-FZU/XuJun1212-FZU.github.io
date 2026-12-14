@@ -284,7 +284,7 @@ details[open] > :not(summary) { animation: enter .28s var(--ease) }
 #poster::backdrop { background: rgb(3 13 34 / 82%); backdrop-filter: blur(6px) }
 #poster img { max-height: 90vh; max-height: 90dvh; max-width: 92vw; border-radius: inherit; aspect-ratio: 1055/1491 }
 .close-poster { width: 42px; height: 42px; position: absolute; top: 10px; right: 10px; border-radius: 50%; background: #061832dc; color: white; border: 1px solid #ffffff4d }
-html:has(#poster[open]) { overflow: hidden }
+html:has(dialog[open]) { overflow: hidden }
 
 /* Projects, education and awards */
 .projects-card .item-list { position: relative }
@@ -367,8 +367,19 @@ html:has(#poster[open]) { overflow: hidden }
 .person-intro { color: var(--muted); font-size: 14px; line-height: 1.85; margin: 12px 0 16px; text-align: justify }
 #team .person-intro { font-size: 13px; margin: 4px 0 0; text-align: center }
 .person-link { margin-top: auto; font-size: 14px; padding-inline: 10px }
-#contact { background: linear-gradient(180deg,#f2f7ff,#f6f9fe) }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10% }
+/* Contact details remain available from the main navigation. */
+#contactDetails {
+    color: var(--ink); background: linear-gradient(155deg,white,#f0f7ff);
+    width: min(940px,94vw); max-width: none; max-height: 90vh; max-height: 90dvh;
+    border: none; padding: 0; border-radius: 18px; box-shadow: 0 26px 84px #0014354d;
+    overscroll-behavior: contain;
+}
+#contactDetails[open] { animation: enter .25s var(--ease) }
+#contactDetails::backdrop { background: #041d3d88; backdrop-filter: blur(5px) }
+.contact-content { padding: clamp(18px,3.5vw,40px) }
+.close-contact { width: 40px; height: 40px; border-radius: 50%; color: var(--deep); background: #e9f2ff; flex: none }
+.close-contact:hover { color: white; background: var(--accent) }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6% }
 .contact-item,.link-item { min-height: 52px; display: flex; align-items: center; column-gap: 22px; padding-block: 9px; border-top: 1px solid var(--line); font-size: 15px }
 .contact-label { min-width: 72px; color: var(--muted) }
 .contact-value a { color: var(--accent); font-weight: 600 }
@@ -379,10 +390,70 @@ html:has(#poster[open]) { overflow: hidden }
 .link-item { transition: color var(--motion),padding var(--motion) }
 .link-item .icon { color: var(--accent); width: 16px }
 .link-item:hover { color: var(--accent) }
-.site-footer { background: #f6f9fe; overflow: hidden; text-align: center; color: var(--muted) }
-.footer-meta { font-size: 13px }
-.footer-motto { color: #243e5d; font: 600 clamp(13px,3.85vw,24px)/1.6 "STKaiti","KaiTi","Songti SC","SimSun",serif; letter-spacing: .09em; white-space: nowrap; margin: 22px auto 12px }
-.footer-skyline-art { width: 120%; margin: 0 -10%; aspect-ratio: 4250/334; max-height: 220px; background: #344760; mask: url("../../personal_data/fzu-campus-skyline-footer.png") center bottom/contain no-repeat }
+.footer-motto { color: #243e5d; text-align: center; font: 600 clamp(12px,3.6vw,21px)/1.6 "STKaiti","KaiTi","Songti SC","SimSun",serif; letter-spacing: .06em; margin-top: 30px }
+
+/* Campus footer */
+@font-face {
+    font-family: "Jun Xu Signature";
+    src: url("signature.ttf") format("truetype");
+    font-display: swap;
+}
+.site-footer {
+    --footer-width: min(84%,1200px);
+    color: #142f50;
+    font: 1rem/1.75 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background: linear-gradient(90deg,#fffffff0,#fff9),url("campus.webp") center 72% / cover no-repeat;
+}
+.footer-frame { width: var(--footer-width); margin-inline: auto; padding: 52px 0 30px }
+.footer-main,.foot-links,.footer-address,.foot-small { display: flex; align-items: center; gap: 32px }
+.site-footer a,.site-footer button { transition: color .24s, background-color .24s, transform .28s }
+.site-footer :focus-visible { outline: 3px solid #5497e4; outline-offset: 4px }
+.footer-logo { display: flex; align-items: center; color: #1a528f; width: max-content }
+.footer-logo span {
+    display: block; position: relative; transform: rotate(-5deg);
+    white-space: nowrap; margin-top: 3px; font: 2.95rem/1 "Jun Xu Signature",cursive; letter-spacing: -.04em;
+}
+.footer-logo svg { position: absolute; width: 99%; height: 11px; bottom: 2px; left: 8%; transform-origin: left; transition: transform .5s }
+.footer-logo:is(:hover,:focus-visible) svg { transform: scaleX(1.15) rotate(-2deg) }
+.foot-links { margin-left: auto; font-family: Georgia,serif; flex-wrap: wrap }
+.foot-links a {
+    color: #165799; line-height: 1.65; background: linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;
+    transition: background-size .3s, color .25s;
+}
+.foot-links a:is(:hover,:focus-visible) { background-size: 100% 1px; color: #0a78c3 }
+.footer-address { gap: 4px; margin: 22px 0 26px }
+.footer-mail { display: inline-flex; align-items: center; justify-content: center; gap: .54em; color: #165799; font-weight: 500 }
+.footer-address svg {
+    width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor;
+    stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.footer-address .copy-mail { display: inline-grid; place-items: center; margin: 0; width: 40px; height: 40px; border-radius: 50%; color: #2367ac }
+.footer-address .copy-mail:hover { background: #e5f3ff }
+.foot-small { padding-top: 20px; border-top: 1px solid #aecad997; justify-content: space-between; font-size: .9rem; color: #425872 }
+.footer-mail:hover,.foot-small a:hover { color: #2285be }
+#footerCopyResult {
+    position: fixed; z-index: 12; bottom: 10%; left: 50%; border-radius: 14px;
+    background: #2367ac; color: white; padding: 9px 23px; pointer-events: none;
+    transform: translate(-50%,8px); opacity: 0; transition: opacity .25s, transform .25s;
+}
+#footerCopyResult:not(:empty) { transform: translate(-50%,0); opacity: 1 }
+@media (max-width:1230px) { .site-footer { --footer-width: 89% } }
+@media (max-width:1080px) { .footer-logo span { font-size: 2.55rem } }
+@media (max-width:1000px) { .site-footer { --footer-width: 90% } }
+@media (max-width:710px) {
+    .site-footer { --footer-width: 89% }
+    .footer-logo span { font-size: 2.32rem }
+    .footer-frame { padding: 34px 0 20px }
+    .footer-main,.foot-links,.foot-small { gap: 15px; flex-wrap: wrap }
+    .footer-main { flex-direction: column; align-items: flex-start }
+    .foot-links { margin-left: 0; font-size: .95rem }
+    .footer-address { margin: 12px 0 16px }
+}
+@media (max-width:400px) { .site-footer { --footer-width: 90% } }
+@media (max-width:365px) {
+    .footer-logo span { font-size: 2rem }
+    .foot-links { gap: 9px; font-size: .89rem }
+}
 .back-top { position: fixed; bottom: 26px; right: 20px; z-index: 10; color: var(--accent); background: white; box-shadow: 0 5px 22px #0d2d5a20 }
 @keyframes enter { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
 @media (hover:hover) and (pointer:fine) {
@@ -450,7 +521,6 @@ html:has(#poster[open]) { overflow: hidden }
     .projects-card .item { padding-left: 135px }
     .project-date { left: 25px }
     .projects-card .item-title { font-size: 17px }
-    .contact-grid { gap: 6% }
     .people-track { --gap: 14px }
 }
 @media (max-width:900px) {
@@ -592,11 +662,13 @@ html:has(#poster[open]) { overflow: hidden }
     .person-role { font-size: 14px }
     .person-intro { font-size: 14px }
     .people-track { margin-right: -6%; padding-right: 6%; scroll-padding-inline-end: 6% }
-    .contact-item,.link-item { font-size: 14px; column-gap: 9px }
+    #contactDetails .section-head { margin-bottom: 13px }
+    .contact-grid { gap: 18px }
+    .contact-card h3 { margin-bottom: 8px }
+    .contact-item,.link-item { font-size: 14px; column-gap: 9px; padding-block: 6px; min-height: 44px }
     .contact-label { min-width: 46px }
     .link-item span,#copyResult { font-size: 12px }
-    .footer-skyline-art { width: 150%; margin-inline: -25% }
-    .footer-motto { font-size: clamp(11px,3.8vw,20px); letter-spacing: .06em }
+    .footer-motto { font-size: 3.7vw; letter-spacing: .055em; margin-top: 18px }
     .back-top { bottom: 18px; right: 12px; width: 38px; height: 38px }
 }
 @media (max-width:370px) {

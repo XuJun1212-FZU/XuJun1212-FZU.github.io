@@ -12,6 +12,7 @@
   const sections = navLinks.map(link => $(link.hash));
   const progress = $(".scroll-progress");
   const topLink = $(".back-top");
+  const footerTopLink = $(".foot-small a");
   const setOpen = open => {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "关闭导航" : "打开导航");
@@ -39,7 +40,7 @@
       previous = index;
     }
     progress.style.transform = "scaleX(" + fraction + ")";
-    topLink.hidden = scrollY < innerHeight;
+    topLink.hidden = scrollY < innerHeight || footerTopLink.getBoundingClientRect().top < innerHeight;
   }
   const schedule = () => {
     if (!ticking) requestAnimationFrame(syncNavigation);
@@ -168,18 +169,52 @@
     refresh();
   }
 
-  const copy = $(".copy-mail");
-  if (navigator.clipboard?.writeText) {
+  // Keep the full directory in a dialog and use the footer as the #contact fallback.
+  const contactDialog = $("#contactDetails");
+  const contactLink = $('a[href="#contact"]', nav);
+  if (contactDialog.showModal) {
+    contactLink.setAttribute("aria-haspopup", "dialog");
+    contactLink.setAttribute("aria-controls", contactDialog.id);
+    contactLink.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      setOpen(false);
+      contactDialog.showModal();
+      contactDialog.scrollTop = 0;
+    });
+    $(".close-contact",contactDialog).addEventListener("click", () => contactDialog.close());
+    contactDialog.addEventListener("click", e => {
+      if (e.target === contactDialog) contactDialog.close();
+    });
+    contactDialog.addEventListener("close", () => {
+      const target = toggle.offsetWidth ? toggle : contactLink;
+      target.focus({preventScroll:true});
+    });
+  }
+
+  for (const copy of all(".copy-mail")) {
     copy.hidden = false;
     let timer;
     copy.addEventListener("click", async () => {
-      const status = $("#copyResult");
+      const status = $('[role="status"]',copy.parentElement);
+      const address = $('a[href^="mailto:"]',copy.parentElement);
+      const email = address.textContent.trim();
       try {
-        await navigator.clipboard.writeText($('a[href^="mailto:"]').textContent.trim());
+        await navigator.clipboard.writeText(email);
         status.textContent = "已复制";
-      } catch { status.textContent = "请手动复制"; }
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        let copied = false;
+        try { copied = document.execCommand("copy"); } catch {}
+        if (copied) selection.removeAllRanges();
+        status.textContent = copied ? "已复制" : "请手动复制";
+      }
       clearTimeout(timer);
-      timer = setTimeout(() => { status.textContent = ""; }, 2400);
+      timer = setTimeout(() => { status.textContent = ""; }, 2100);
     });
   }
   if (!reduce.matches && "IntersectionObserver" in window) {

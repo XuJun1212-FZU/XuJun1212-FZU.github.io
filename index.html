@@ -8,11 +8,12 @@
     <meta name="author" content="徐浚">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="personal_data/portrait-20261029.jpg" type="image/jpeg">
-    <link rel="stylesheet" href="assets/academic/home.css">
-    <script src="js/academic-home.js" defer></script>
+    <link rel="stylesheet" href="assets/academic/home.css?v=campus1">
+    <script src="js/academic-home.js?v=campus1" defer></script>
     <noscript>
         <style>
-            .point, .people-controls, .nav-toggle { display: none }
+            .point, .people-controls, .nav-toggle, .close-contact { display: none }
+            #contactDetails { display: block; position: static; max-height: none; box-shadow: none }
             @media (max-width: 1080px) {
                 .site-header { position: relative }
                 .site-header-inner { display: block; height: auto; padding-top: 12px }
@@ -692,12 +693,13 @@
             </div>
         </section>
 
-        <section id="contact">
-            <div class="container">
+    </main>
+
+    <dialog id="contactDetails" aria-labelledby="contactHeading">
+            <div class="contact-content">
                 <div class="section-head">
-                    <div>
-                        <h2 class="section-title">联系方式<span lang="en">Contact</span></h2>
-                    </div>
+                    <h2 id="contactHeading" class="section-title">联系方式<span lang="en">Contact</span></h2>
+                    <button class="close-contact" type="button" aria-label="关闭联系方式" autofocus><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
                 </div>
 
                 <div class="contact-grid">
@@ -757,15 +759,31 @@
                         </div>
                     </article>
                 </div>
+                <p class="footer-motto">道阻且长，行则将至；行而不辍，未来可期</p>
             </div>
-        </section>
-    </main>
+    </dialog>
 
-    <footer class="site-footer">
-        <div class="container footer-meta">© 2026 徐浚</div>
-        <p class="container footer-motto">道阻且长，行则将至；行而不辍，未来可期</p>
-        <div class="footer-skyline">
-            <div class="footer-skyline-art" role="img" aria-label="福州大学校园建筑线稿"></div>
+    <footer class="site-footer" id="contact" aria-label="学术主页与联系方式">
+        <div class="footer-frame">
+            <div class="footer-main">
+                <a class="footer-logo" href="#overview" aria-label="Jun Xu · 返回首页">
+                    <span lang="en">Jun Xu<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M2 11C27 5 70 1 118 3Q53 4 2 11" fill="currentColor"/></svg></span>
+                </a>
+                <div class="foot-links">
+                    <a href="https://scholar.google.com/citations?user=yvkBtS8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                    <a href="https://www.researchgate.net/profile/Jun-Xu-169" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+                    <a href="https://orcid.org/0009-0004-7286-7874" target="_blank" rel="noopener noreferrer">ORCID</a>
+                </div>
+            </div>
+            <div class="footer-address">
+                <a href="mailto:xujun_fzu@126.com" class="footer-mail"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6l7.2 5.4q1.3 1 2.6 0L20.5 6"/></svg>xujun_fzu@126.com</a>
+                <button class="copy-mail" type="button" aria-label="复制邮箱" title="复制邮箱" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H4v12h1"/></svg></button>
+                <span id="footerCopyResult" role="status"></span>
+            </div>
+            <div class="foot-small">
+                <span>© 2026 徐浚 · 福州大学</span>
+                <a href="#overview">返回顶部</a>
+            </div>
         </div>
     </footer>
     <a class="back-top" href="#overview" aria-label="返回顶部" hidden><svg class="icon i-up" aria-hidden="true"><use href="#i-up"/></svg></a>
