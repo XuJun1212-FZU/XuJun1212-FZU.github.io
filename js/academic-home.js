@@ -51,43 +51,78 @@
   if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
   syncNavigation();
 
-  // The three hotspots are alternatives to the regular research links.
-  const hero = $(".hero");
-  const vehicle = $(".vehicle");
-  const points = all(".point");
-  function selectPoint(active) {
-    for (const point of points) {
-      point.classList.toggle("active", point === active);
-      $(".beacon",point).setAttribute("aria-expanded", String(point === active));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Keep the silent loop in view and respect a deliberate pause.
+  const film = $("#haul-film");
+  const filmButton = $(".film-toggle");
+  const chapter = $(".film-caption b");
+  const ring = $(".film-progress");
+  const chapters = [
+    [0, "高原风电叶片转运"],
+    [3.24, "多轴协同转向与悬架联动"],
+    [4.64, "国防后勤运输保障"],
+    [7.08, "大型化工反应塔转运"],
+    [9.8, "高原风电叶片转运"]
+  ];
+  let wantsPlayback = !reduce.matches;
+  let visible = !("IntersectionObserver" in window);
+  let animation = 0;
+  film.controls = false;
+  film.muted = true;
+  filmButton.hidden = false;
+
+  function updateFilm() {
+    const time = film.currentTime;
+    const [, label] = chapters.filter(([start]) => start <= time).pop();
+    if (chapter.textContent !== label) chapter.textContent = label;
+    ring.style.strokeDashoffset = String(1 - time / (film.duration || 10));
+    if (!film.paused) animation = requestAnimationFrame(updateFilm);
+  }
+  function syncFilm() {
+    const playing = !film.paused;
+    filmButton.classList.toggle("playing", playing);
+    filmButton.setAttribute("aria-label", playing ? "暂停演示" : "播放演示");
+    cancelAnimationFrame(animation);
+    updateFilm();
+  }
+  function playInView() {
+    if (wantsPlayback && visible && !document.hidden) {
+      film.play().catch(syncFilm);
+    } else {
+      film.pause();
     }
   }
-  points.forEach(point => {
-    const beacon = $(".beacon", point);
-    point.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") selectPoint(point); });
-    point.addEventListener("pointerleave", e => {
-      if (e.pointerType === "mouse" && !point.contains(document.activeElement)) selectPoint(null);
-    });
-    point.addEventListener("focusin", () => selectPoint(point));
-    point.addEventListener("focusout", e => { if (!point.contains(e.relatedTarget)) selectPoint(null); });
-    beacon.addEventListener("click", () => { selectPoint(point); $(".callout",point).focus({preventScroll:true}); });
+  function stillFrame() {
+    filmButton.hidden = true;
+    film.hidden = true;
+    chapter.textContent = chapters[0][1];
+    cancelAnimationFrame(animation);
+  }
+  film.addEventListener("error", stillFrame);
+  film.addEventListener("play", syncFilm);
+  film.addEventListener("pause", syncFilm);
+  filmButton.addEventListener("click", () => {
+    wantsPlayback = film.paused;
+    playInView();
   });
-  document.addEventListener("pointerdown", e => { if (!e.target.closest(".point")) selectPoint(null); });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    if (nav.classList.contains("open")) { setOpen(false); toggle.focus(); }
-    const active = $(".point.active");
-    if (active) {
-      if (active.contains(document.activeElement)) $(".beacon",active).focus({preventScroll:true});
-      selectPoint(null);
-    }
+  document.addEventListener("visibilitychange", playInView);
+  reduce.addEventListener("change", () => {
+    wantsPlayback = !reduce.matches;
+    playInView();
   });
-  hero.addEventListener("pointermove", e => {
-    if (reduce.matches || e.pointerType !== "mouse" || innerWidth < 900 || e.target.closest(".point")) return;
-    const rect = hero.getBoundingClientRect();
-    vehicle.style.setProperty("--x", ((e.clientX - rect.left) / rect.width - .5) * 15 + "px");
-    vehicle.style.setProperty("--y", ((e.clientY - rect.top) / rect.height - .5) * 11 + "px");
-  });
-  hero.addEventListener("pointerleave", () => { vehicle.style.removeProperty("--x"); vehicle.style.removeProperty("--y"); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      playInView();
+    }).observe(film);
+  } else playInView();
+  if (film.error) stillFrame();
 
   // Filters and deep links to evaluations
   const works = all(".pub-item");

@@ -98,7 +98,7 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
 .nav-toggle { display: none }
 .scroll-progress { height: 2px; background: #309dff; position: absolute; bottom: 0; inset-inline: 0; transform: scaleX(0); transform-origin: left }
 
-/* Interactive engineering plate */
+/* Profile and research film */
 .hero {
     position: relative; overflow: hidden; isolation: isolate; color: white; background: #021736;
     background-image: radial-gradient(ellipse at 73% 58%,#053574 0%,transparent 49%),
@@ -109,8 +109,8 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
     background-image: linear-gradient(#91d4ff0d 1px,transparent 1px),linear-gradient(90deg,#91d4ff0d 1px,transparent 1px);
     background-size: 48px 48px; mask-image: linear-gradient(112deg,#000,transparent 34%,#000 66%,#000);
 }
-.hero-panel { position: relative; display: flex; align-items: center; min-height: clamp(486px,38vw,552px) }
-.hero-copy { position: relative; padding-block: 52px; z-index: 2; pointer-events: none }
+.hero-panel { position: relative; display: flex; justify-content: space-between; gap: clamp(24px,4vw,64px); align-items: center; min-height: clamp(486px,38vw,552px) }
+.hero-copy { flex: none; position: relative; padding-block: 52px; z-index: 2; pointer-events: none }
 .hero-copy > * { pointer-events: auto }
 .identity {
     position: relative;
@@ -146,39 +146,41 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
 .hero-actions .button:is(:hover,:focus-visible) { transform: translateY(-3px); box-shadow: 0 9px 25px #0073ff4d }
 .primary:is(:hover,:focus-visible) { background: #247dff }
 .secondary:is(:hover,:focus-visible) { background: #ffffff21; border-color: #c0dfff }
-.blueprint {
-    position: absolute; width: 66%; right: -5%; top: 50%; transform: translateY(-50%);
-    aspect-ratio: 3/2; pointer-events: none;
+.hero-film { flex: 1; max-width: 60%; min-width: 0; padding: 32px 0 18px }
+.film-stage {
+    position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9;
+    border-radius: 14px; background: #07192c url(heavy-haul.webp) center/cover no-repeat;
+    box-shadow: 0 0 0 1px #a7d4ff42, 0 22px 52px -18px #000b;
 }
-.vehicle { position: absolute; inset: 0; transform: translate3d(var(--x,0),var(--y,0),0); transition: transform .75s ease-out }
-.vehicle > img {
-    width: 100%; height: 100%;
-    mask-image: linear-gradient(to right, transparent, #000 6%, #000 97%, transparent),
-        linear-gradient(transparent, #000 22%, #000 78%, transparent);
-    mask-composite: intersect;
+.film-stage video { display: block; width: 100%; height: 100%; object-fit: contain }
+.film-overlay {
+    pointer-events: none; position: absolute; inset: auto 0 0; padding: 9% 2.5% 2% 4%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(transparent, #03132640 36%, #020d20cc 100%);
 }
-.point { position: absolute; transform: translate(-50%,-50%); pointer-events: auto }
-.point-1 { left: 38%; top: 69% }
-.point-2 { left: 55%; top: 46% }
-.point-3 { left: 82%; top: 51% }
-.beacon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50% }
-.beacon::before,.beacon::after { content: ""; border-radius: 50%; grid-area: 1/1 }
-.beacon::before { width: 11px; height: 11px; background: #fff; border: 3px solid #24defc; box-shadow: 0 0 0 6px #00bdff55,0 0 20px 6px #00aeff }
-.beacon::after { border: 1px solid #85eeff; width: 33px; height: 33px; animation: pulse 3.5s infinite ease-out }
-.point-2 .beacon::after { animation-delay: -1.1s }
-.point-3 .beacon::after { animation-delay: -2.2s }
-@keyframes pulse { 0%,8% { transform: scale(.68); opacity: .2 } 22% { opacity: .95 } 72%,100% { opacity: 0; transform: scale(1.65) } }
-.callout {
-    position: absolute; bottom: 100%; left: 50%; min-width: max-content; display: flex; align-items: center;
-    gap: 16px; font-weight: 600; line-height: 1.65; font-size: 14px; transform: translate(-50%,8px);
-    background: #032453f2; border: 1px solid #64dbff9c; border-radius: 9px; color: white;
-    padding: 11px 15px; opacity: 0; box-shadow: 0 8px 25px #00123360;
-    visibility: hidden; transition: visibility .2s,opacity .2s,transform .2s;
+.film-caption { display: flex; align-items: center; gap: 13px; font-size: clamp(13px,1.13vw,16px); letter-spacing: .055em; text-shadow: 0 1px 5px #0009 }
+.film-caption span { color: #9ddfff; font-size: .86em; letter-spacing: .08em; line-height: 1.1; border-right: 1px solid #a6c9df91; padding-right: 13px }
+.film-caption b { font-weight: 500 }
+.film-toggle {
+    pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px;
+    border-radius: 50%; transition: transform var(--motion); outline-offset: 0;
 }
-.callout .icon { color: var(--cyan) }
-.point.active { z-index: 5 }
-.point.active .callout { opacity: 1; visibility: visible; transform: translate(-50%,0) }
-.point.active .beacon::before { background: var(--cyan); border-color: white }
+.film-toggle svg { width: 40px; height: 40px; fill: white }
+.film-toggle circle { fill: #02163070; stroke: #ffffff60; stroke-width: 1.5 }
+.film-toggle .film-progress { stroke: #91e3ff; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; transform-origin: center; transform: rotate(-90deg) }
+.film-toggle .film-pause,.film-toggle.playing .film-play { display: none }
+.film-toggle.playing .film-pause { display: block }
+.film-toggle:is(:hover,:focus-visible) { transform: scale(1.08) }
+.film-links { display: grid; grid-template-columns: repeat(3,1fr); position: relative; margin-top: 7px }
+.film-links a {
+    display: flex; align-items: center; justify-content: center; gap: .59em; position: relative;
+    color: #d4e8ff; font-size: clamp(12px,1.06vw,15px); letter-spacing: .055em;
+    min-height: 44px; transition: color var(--motion);
+}
+.film-links a + a::before { content: ""; position: absolute; left: 0; height: 14px; width: 1px; background: #addaff47 }
+.film-links a .icon { width: 1em; height: 1em; color: #82c6ff }
+.film-links a:is(:hover,:focus-visible) { color: white }
+.film-links a:is(:hover,:focus-visible) .icon { color: var(--cyan); transform: translate(3px,-3px) }
 
 /* Introduction and quick links */
 .about { display: grid; grid-template-columns: 1.95fr 1fr; gap: 6%; padding-block: clamp(46px,4.2vw,68px) }
@@ -474,7 +476,6 @@ html:has(dialog[open]) { overflow: hidden }
     .nav a:last-child { padding-inline: 13px }
     .brand-logo { width: 37px; height: 37px }
     .research-grid { gap: 16px }
-    .blueprint { width: 63%; right: -3.5% }
     #teamTrack { --columns: 4 }
     .honors .item { display: block }
     .honors .item-text { margin-top: 4px; text-align: left }
@@ -499,7 +500,6 @@ html:has(dialog[open]) { overflow: hidden }
     .hero-role { font-size: 15px; line-height: 1.65; letter-spacing: 0 }
     .hero-actions .button { padding-inline: 18px; min-height: 46px }
     .affiliation { left: calc(var(--portrait) + 149px) }
-    .blueprint { width: 61%; right: -4.5% }
     .about { grid-template-columns: 1.8fr 1fr; gap: 4% }
     .hero-summary { font-size: 15px }
     .section-title span { font-size: 11px; letter-spacing: .1em }
@@ -524,7 +524,6 @@ html:has(dialog[open]) { overflow: hidden }
     .people-track { --gap: 14px }
 }
 @media (max-width:900px) {
-    .blueprint { width: 57% }
     .hero-actions,.identity { gap: 12px }
     .hero-role li { gap: 9px }
     .hero-role { font-size: 14px }
@@ -556,6 +555,22 @@ html:has(dialog[open]) { overflow: hidden }
     .education-item + .education-item { padding: 0 10px }
     .education-copy .item-text { text-wrap: balance }
 }
+@media (max-width:970px) {
+    .hero-panel { gap: 16px }
+    .film-links a { gap: .36em; letter-spacing: 0 }
+    .film-caption { gap: 9px }
+    .film-caption span { padding-right: 9px }
+    .film-overlay { padding-bottom: 1% }
+    .film-toggle svg { width: 34px; height: 34px }
+}
+@media (max-width:840px) {
+    .hero-panel { display: block }
+    .hero-copy { width: fit-content; margin-inline: auto; padding: 36px 0 0 }
+    .hero-film { max-width: 610px; margin-inline: auto; padding: 29px 0 17px }
+    .film-stage { border-radius: 10px }
+    .film-links { margin-top: 5px }
+    .film-links a { font-size: clamp(11px,3.18vw,14px) }
+}
 @media (max-width:740px) {
     :root { --header: 64px; --portrait: 104px }
     .container { width: 89% }
@@ -565,8 +580,6 @@ html:has(dialog[open]) { overflow: hidden }
     .brand-copy { padding-left: 10px }
     .brand-title { font-size: 16px }
     .brand-subtitle { font-size: 10px; letter-spacing: .38em; margin-top: 1px }
-    .hero-panel { display: block }
-    .hero-copy { width: fit-content; margin-inline: auto; padding: 36px 0 0 }
     .hero { background-image: radial-gradient(ellipse at 50% 22%,#0b3368,transparent 65%),linear-gradient(#041c40,#001533) }
     .hero::before { background-size: 32px 32px }
     .identity { margin-inline: auto; grid-template-columns: var(--portrait) auto; column-gap: 18px; position: relative; padding-right: 22px }
@@ -577,11 +590,6 @@ html:has(dialog[open]) { overflow: hidden }
     .hero-role .icon { width: 18px; height: 18px }
     .hero-actions { justify-content: center }
     .hero-actions .button { min-height: 44px; font-size: 14px; padding-inline: 15px }
-    .blueprint { position: relative; width: min(108%,465px); margin: -8px auto -4px; left: 50%; right: auto; top: auto; transform: translateX(-50%) }
-    .point-1.active .callout,.point-3.active .callout { transform: translate(-77%,0) }
-    .callout { font-size: 13px; gap: 8px; padding: 8px 12px }
-    .beacon::before { width: 8px; height: 8px; border-width: 2px }
-    .beacon::after { width: 25px; height: 25px }
     .section-head { margin-bottom: 21px; gap: 12px }
     main > section:not(#overview),.about { padding-block: 40px }
     .section-title,.about .section-title { font-size: 23px; gap: 11px }
@@ -697,7 +705,7 @@ html:has(dialog[open]) { overflow: hidden }
     *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
 }
 @media print {
-    .site-header,.blueprint,.hero-actions,.back-top,.filters,.copy-mail,.people-controls,.section-desc { display: none !important }
+    .site-header,.hero-film,.hero-actions,.back-top,.filters,.copy-mail,.people-controls,.section-desc { display: none !important }
     .container { width: 100% }
     .hero,.hero-role,.identity h1 span,.affiliation { color: black; background: white }
     .people-track,.research-grid { display: flex; overflow: visible; flex-wrap: wrap }
