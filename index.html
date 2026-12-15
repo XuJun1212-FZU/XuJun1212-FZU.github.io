@@ -76,8 +76,10 @@
                 <div class="film-stage">
                     <div class="film-scene">
                         <video id="haul-film" width="1280" height="720" autoplay muted playsinline loop preload="auto" disablepictureinpicture
-                               poster="assets/academic/heavy-haul.webp" src="assets/academic/heavy-haul.mp4"
+                               poster="assets/academic/heavy-haul.webp"
                                aria-label="重型多轴运载装备三维演示，含高原风电叶片转运、多轴底盘特写、国防后勤保障和大型反应塔转运">
+                            <source media="(max-width: 640px)" src="assets/academic/mobile/heavy-haul.mp4" type="video/mp4">
+                            <source src="assets/academic/heavy-haul.mp4" type="video/mp4">
                             <a href="assets/academic/heavy-haul.mp4">观看重型多轴运载装备三维演示</a>
                         </video>
                     </div>
@@ -767,7 +769,10 @@
     <footer class="site-footer" id="contact" aria-label="学术主页与联系方式">
         <div class="footer-landscape" aria-hidden="true">
             <video width="1280" height="720" autoplay muted playsinline loop preload="auto" disablepictureinpicture
-                   poster="assets/academic/wind-transport.webp" src="assets/academic/wind-transport.mp4"></video>
+                   poster="assets/academic/wind-transport.webp">
+                <source media="(max-width: 640px)" src="assets/academic/mobile/wind-transport.mp4" type="video/mp4">
+                <source src="assets/academic/wind-transport.mp4" type="video/mp4">
+            </video>
         </div>
         <div class="footer-frame">
             <p class="footer-mission"><span>没有一辆多轴车不肩负使命，</span><span>它为工程而来，为国家而行！</span></p>
