@@ -62,11 +62,13 @@
   const film = $("#haul-film");
   const chapter = $(".film-caption b");
   const chapters = [
-    [0, "高原风电叶片转运"],
-    [3.24, "多轴协同转向与悬架联动"],
-    [4.64, "国防后勤运输保障"],
-    [7.08, "大型化工反应塔转运"],
-    [9.8, "高原风电叶片转运"]
+    [0, "跨河通行"],
+    [1.4, "平原公路运输"],
+    [5, "跨河通行"],
+    [7.13, "长途公路运输"],
+    [12.93, "山区道路运输"],
+    [16.07, "山地举升转运"],
+    [27.6, "跨河通行"]
   ];
   const retryEvents = ["touchend", "click", "keydown"];
   let visible = !("IntersectionObserver" in window);

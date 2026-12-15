@@ -106,15 +106,17 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
 }
 .film-stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
 .film-stage::before {
-    content: ""; position: absolute; inset: -48px; opacity: .35;
-    background: url(heavy-haul.webp) center/cover; filter: blur(36px);
+    content: ""; position: absolute; inset: -48px; opacity: .15;
+    background: url(wind-transport.webp) center/cover; filter: blur(36px);
 }
-/* Keep the full chassis visible while fading the landscape into the profile. */
+/* Feather the landscape into the navy backdrop, leaving the road in focus. */
 .film-scene {
     position: absolute; right: max(0px, 50% - 920px); top: 50%; transform: translateY(-50%);
-    height: 100%; aspect-ratio: 16 / 9; background: url(heavy-haul.webp) center/cover;
-    --sides: linear-gradient(90deg, transparent, #0003 10%, #000b 22%, #000 37%, #000 89%, transparent);
-    --ends: linear-gradient(180deg, transparent, #000c 9%, #000 20%, #000 78%, #000b 90%, transparent);
+    height: 100%; aspect-ratio: 16 / 9; background: url(wind-transport.webp) center/cover;
+    --sides: linear-gradient(90deg, transparent, #0001 8%, #0005 18%, #000c 30%, #000 42%,
+        #000 77%, #000e 83%, #0007 91%, #0002 96%, transparent);
+    --ends: linear-gradient(180deg, transparent, #0001 5%, #0007 14%, #000e 25%, #000 32%,
+        #000 68%, #000e 75%, #0007 86%, #0001 95%, transparent);
     -webkit-mask-image: var(--sides), var(--ends);
     -webkit-mask-composite: source-in;
     mask-image: var(--sides), var(--ends);
@@ -587,8 +589,8 @@ html:has(dialog[open]) { overflow: hidden }
     .hero-film { flex-direction: column-reverse; padding-top: 48vw; align-items: stretch }
     .film-scene {
         width: 100%; top: auto; bottom: 59px; transform: none;
-        --sides: linear-gradient(90deg,transparent,#000 10%,#000 91%,transparent);
-        --ends: linear-gradient(180deg,transparent,#000a 14%,#000 28%,#000 78%,#000c 88%,transparent);
+        --sides: linear-gradient(90deg,transparent,#0003 3%,#000c 9%,#000 16%,
+            #000 84%,#000c 91%,#0003 97%,transparent);
     }
     .film-stage::after { background: linear-gradient(0deg,#011631 0%,transparent 100px, transparent 46vw, #041e43dc calc(48vw + 88px)) }
     .film-links { gap: 0; justify-content: space-between }
