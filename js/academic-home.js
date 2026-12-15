@@ -87,7 +87,7 @@
         video.pause();
         return;
       }
-      if (!video.paused || video.error) return;
+      if (video.error) return;
       video.play().catch(error => {
         if (error.name !== "NotAllowedError" || !video.paused) return;
         // Some mobile browsers require a gesture even for silent video.
@@ -105,10 +105,16 @@
     video.addEventListener("canplay", playBackground, { once: true });
     document.addEventListener("visibilitychange", playBackground);
     window.addEventListener("pageshow", playBackground);
-    // Retry if the browser suspended an offscreen video. Scrolling never pauses it here.
+    // A direct link can move an already playing video offscreen during page load.
+    // Retry that transition once, without overriding pauses on a visible video.
+    video.addEventListener("pause", () => {
+      if (document.hidden || !video.paused || video.ended || video.error) return;
+      const bounds = video.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= innerHeight) playBackground();
+    }, { once: true });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) playBackground();
+        if (entry.isIntersecting && video.paused) playBackground();
       }).observe(video);
     }
     if (video.error) stillFrame();
