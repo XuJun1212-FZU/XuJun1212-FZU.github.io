@@ -396,6 +396,11 @@ html:has(dialog[open]) { overflow: hidden }
 
 /* Campus footer */
 @font-face {
+    font-family: "Mission Brush";
+    src: url("mission.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
     font-family: "Jun Xu Signature";
     src: url("signature.ttf") format("truetype");
     font-display: swap;
@@ -407,6 +412,14 @@ html:has(dialog[open]) { overflow: hidden }
     background: linear-gradient(90deg,#fffffff0,#fff9),url("campus.webp") center 72% / cover no-repeat;
 }
 .footer-frame { width: var(--footer-width); margin-inline: auto; padding: 52px 0 30px }
+.footer-mission {
+    margin-bottom: clamp(32px,4vw,64px);
+    font: 400 min(6.15vw,3.5rem)/1.48 "Mission Brush","STKaiti","KaiTi","Songti SC",serif;
+    color: #103760; text-align: center; letter-spacing: .055em;
+    text-shadow: 0 2px 8px #ffffffdb;
+}
+.footer-mission span { display: block; white-space: nowrap; text-indent: .45em }
+.footer-mission span + span { color: #154e86 }
 .footer-main,.foot-links,.footer-address,.foot-small { display: flex; align-items: center; gap: 32px }
 .site-footer a,.site-footer button { transition: color .24s, background-color .24s, transform .28s }
 .site-footer :focus-visible { outline: 3px solid #5497e4; outline-offset: 4px }
@@ -446,6 +459,7 @@ html:has(dialog[open]) { overflow: hidden }
     .site-footer { --footer-width: 89% }
     .footer-logo span { font-size: 2.32rem }
     .footer-frame { padding: 34px 0 20px }
+    .footer-mission { font-size: 6.4vw; letter-spacing: .018em; line-height: 1.6 }
     .footer-main,.foot-links,.foot-small { gap: 15px; flex-wrap: wrap }
     .footer-main { flex-direction: column; align-items: flex-start }
     .foot-links { margin-left: 0; font-size: .95rem }
