@@ -73,28 +73,26 @@
     if (chapter.textContent !== label) chapter.textContent = label;
   });
 
-  // Each background plays only while visible. Defer the footer MP4 until it is needed.
+  // Start both backgrounds on entry, including the one outside the viewport.
   const retryEvents = ["touchend", "click", "keydown"];
   all("#haul-film, .footer-landscape video").forEach(video => {
-    let visible = !("IntersectionObserver" in window);
     video.muted = true;
 
     function stopRetrying() {
-      retryEvents.forEach(type => document.removeEventListener(type, playInView, true));
+      retryEvents.forEach(type => document.removeEventListener(type, playBackground, true));
       video.classList.remove("awaiting-input");
     }
-    function playInView() {
-      if (!visible || document.hidden) {
+    function playBackground() {
+      if (document.hidden) {
         video.pause();
         return;
       }
-      if (!video.src && video.dataset.src) video.src = video.dataset.src;
       if (!video.paused || video.error) return;
       video.play().catch(error => {
         if (error.name !== "NotAllowedError" || !video.paused) return;
         // Some mobile browsers require a gesture even for silent video.
         video.classList.add("awaiting-input");
-        retryEvents.forEach(type => document.addEventListener(type, playInView, { capture: true, passive: true }));
+        retryEvents.forEach(type => document.addEventListener(type, playBackground, { capture: true, passive: true }));
       });
     }
     function stillFrame() {
@@ -104,15 +102,17 @@
     }
     video.addEventListener("error", stillFrame);
     video.addEventListener("playing", stopRetrying);
-    document.addEventListener("visibilitychange", playInView);
-    window.addEventListener("pageshow", playInView);
+    video.addEventListener("canplay", playBackground, { once: true });
+    document.addEventListener("visibilitychange", playBackground);
+    window.addEventListener("pageshow", playBackground);
+    // Retry if the browser suspended an offscreen video. Scrolling never pauses it here.
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        playInView();
+        if (entry.isIntersecting) playBackground();
       }).observe(video);
-    } else playInView();
+    }
     if (video.error) stillFrame();
+    else playBackground();
   });
 
   // Filters and deep links to evaluations
