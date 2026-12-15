@@ -106,17 +106,15 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
 }
 .film-stage { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
 .film-stage::before {
-    content: ""; position: absolute; inset: -48px; opacity: .15;
-    background: url(wind-transport.webp) center/cover; filter: blur(36px);
+    content: ""; position: absolute; inset: -48px; opacity: .35;
+    background: url(heavy-haul.webp) center/cover; filter: blur(36px);
 }
-/* Feather the landscape into the navy backdrop, leaving the road in focus. */
+/* Keep the full chassis visible while fading the landscape into the profile. */
 .film-scene {
     position: absolute; right: max(0px, 50% - 920px); top: 50%; transform: translateY(-50%);
-    height: 100%; aspect-ratio: 16 / 9; background: url(wind-transport.webp) center/cover;
-    --sides: linear-gradient(90deg, transparent, #0001 8%, #0005 18%, #000c 30%, #000 42%,
-        #000 77%, #000e 83%, #0007 91%, #0002 96%, transparent);
-    --ends: linear-gradient(180deg, transparent, #0001 5%, #0007 14%, #000e 25%, #000 32%,
-        #000 68%, #000e 75%, #0007 86%, #0001 95%, transparent);
+    height: 100%; aspect-ratio: 16 / 9; background: url(heavy-haul.webp) center/cover;
+    --sides: linear-gradient(90deg, transparent, #0003 10%, #000b 22%, #000 37%, #000 89%, transparent);
+    --ends: linear-gradient(180deg, transparent, #000c 9%, #000 20%, #000 78%, #000b 90%, transparent);
     -webkit-mask-image: var(--sides), var(--ends);
     -webkit-mask-composite: source-in;
     mask-image: var(--sides), var(--ends);
@@ -396,7 +394,7 @@ html:has(dialog[open]) { overflow: hidden }
 .link-item:hover { color: var(--accent) }
 .footer-motto { color: #243e5d; text-align: center; font: 600 clamp(12px,3.6vw,21px)/1.6 "STKaiti","KaiTi","Songti SC","SimSun",serif; letter-spacing: .06em; margin-top: 30px }
 
-/* Campus footer */
+/* Wind blade transport footer */
 @font-face {
     font-family: "Mission Brush";
     src: url("mission.woff2") format("woff2");
@@ -409,14 +407,36 @@ html:has(dialog[open]) { overflow: hidden }
 }
 .site-footer {
     --footer-width: min(84%,1200px);
+    position: relative; isolation: isolate;
     color: #142f50;
     font: 1rem/1.75 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
-    background: linear-gradient(90deg,#fffffff0,#fff9),url("campus.webp") center 72% / cover no-repeat;
+    background: linear-gradient(#fff, #edf6fc 64%, #f6faff);
 }
-.footer-frame { width: var(--footer-width); margin-inline: auto; padding: 52px 0 30px }
+.footer-landscape {
+    position: absolute; inset: 0; z-index: -1; margin: auto; max-width: 1860px;
+    pointer-events: none; background: url(wind-transport.webp) center 60% / cover;
+    --horizon: linear-gradient(transparent, #0001 12%, #0003 25%, #0005 33%, #000c 45%,
+        #000f 54%, #000e 61%, #0009 71%, #0002 84%, transparent 99%);
+    --edges: linear-gradient(90deg, transparent, #0004 6%, #000a 17%, #000 31%,
+        #000 69%, #000a 83%, #0004 94%, transparent);
+    -webkit-mask-image: var(--horizon), var(--edges);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--horizon), var(--edges);
+    mask-composite: intersect;
+}
+.footer-landscape video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 60% }
+.footer-landscape video.awaiting-input { opacity: 0 }
+.footer-landscape video::-webkit-media-controls-start-playback-button { display: none }
+.footer-landscape::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 37% 24% at 15% 75%, #f3f9ffef, transparent),
+        radial-gradient(ellipse 42% 18% at 82% 70%, #f3f9fffa 15%, transparent),
+        linear-gradient(transparent 62%, #f3f9ff66 80%);
+}
+.footer-frame { width: var(--footer-width); margin-inline: auto; padding: 52px 0 30px; text-shadow: 0 1px 5px #fff }
 .footer-mission {
     --line-offset: 2em;
-    margin-bottom: clamp(32px,4vw,64px);
+    margin-bottom: clamp(188px,14vw,242px);
     font: 400 min(5.45vw,3.5rem)/1.48 "Mission Brush","STKaiti","KaiTi","Songti SC",serif;
     color: #103760; text-align: center; letter-spacing: .055em;
     text-shadow: 0 2px 8px #ffffffdb;
@@ -461,9 +481,17 @@ html:has(dialog[open]) { overflow: hidden }
 @media (max-width:1000px) { .site-footer { --footer-width: 90% } }
 @media (max-width:710px) {
     .site-footer { --footer-width: 89% }
+    .footer-landscape {
+        inset: calc(34px + 9vw) 0 auto; aspect-ratio: 16 / 9;
+        --horizon: linear-gradient(transparent, #0002 13%, #000a 34%, #000e 49%,
+            #000e 60%, #000a 74%, #0002 90%, transparent);
+        --edges: linear-gradient(90deg,transparent,#0007 6%,#000d 14%,#000 24%,
+            #000 76%,#000d 86%,#0007 94%,transparent);
+    }
+    .footer-landscape::after { display: none }
     .footer-logo span { font-size: 2.32rem }
     .footer-frame { padding: 34px 0 20px }
-    .footer-mission { --line-offset: 1.2em; font-size: 5.9vw; letter-spacing: .018em; line-height: 1.6 }
+    .footer-mission { --line-offset: 1.2em; margin-bottom: 41vw; font-size: 5.9vw; letter-spacing: .018em; line-height: 1.6 }
     .footer-main,.foot-links,.foot-small { gap: 15px; flex-wrap: wrap }
     .footer-main { flex-direction: column; align-items: flex-start }
     .foot-links { margin-left: 0; font-size: .95rem }
@@ -589,8 +617,8 @@ html:has(dialog[open]) { overflow: hidden }
     .hero-film { flex-direction: column-reverse; padding-top: 48vw; align-items: stretch }
     .film-scene {
         width: 100%; top: auto; bottom: 59px; transform: none;
-        --sides: linear-gradient(90deg,transparent,#0003 3%,#000c 9%,#000 16%,
-            #000 84%,#000c 91%,#0003 97%,transparent);
+        --sides: linear-gradient(90deg,transparent,#000 10%,#000 91%,transparent);
+        --ends: linear-gradient(180deg,transparent,#000a 14%,#000 28%,#000 78%,#000c 88%,transparent);
     }
     .film-stage::after { background: linear-gradient(0deg,#011631 0%,transparent 100px, transparent 46vw, #041e43dc calc(48vw + 88px)) }
     .film-links { gap: 0; justify-content: space-between }
@@ -730,7 +758,8 @@ html:has(dialog[open]) { overflow: hidden }
     *,*::before,*::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
 }
 @media print {
-    .site-header,.film-stage,.hero-film,.hero-actions,.back-top,.filters,.copy-mail,.people-controls,.section-desc { display: none !important }
+    .site-header,.film-stage,.hero-film,.hero-actions,.back-top,.filters,.copy-mail,.people-controls,.section-desc,.footer-landscape { display: none !important }
+    .footer-mission { margin-bottom: 32px }
     .container { width: 100% }
     .hero,.hero-role,.identity h1 span,.affiliation { color: black; background: white }
     .people-track,.research-grid { display: flex; overflow: visible; flex-wrap: wrap }

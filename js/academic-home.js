@@ -58,60 +58,62 @@
     }
   });
 
-  // Autoplay inline and suspend decoding while the hero is out of view.
+  // Use the original hero timeline only for the 3D film.
   const film = $("#haul-film");
   const chapter = $(".film-caption b");
   const chapters = [
-    [0, "跨河通行"],
-    [1.4, "平原公路运输"],
-    [5, "跨河通行"],
-    [7.13, "长途公路运输"],
-    [12.93, "山区道路运输"],
-    [16.07, "山地举升转运"],
-    [27.6, "跨河通行"]
+    [0, "高原风电叶片转运"],
+    [3.24, "多轴协同转向与悬架联动"],
+    [4.64, "国防后勤运输保障"],
+    [7.08, "大型化工反应塔转运"],
+    [9.8, "高原风电叶片转运"]
   ];
-  const retryEvents = ["touchend", "click", "keydown"];
-  let visible = !("IntersectionObserver" in window);
-  film.muted = true;
-
-  function updateCaption() {
+  film.addEventListener("timeupdate", () => {
     const [, label] = chapters.filter(([start]) => start <= film.currentTime).pop();
     if (chapter.textContent !== label) chapter.textContent = label;
-  }
-  function stopRetrying() {
-    retryEvents.forEach(type => document.removeEventListener(type, playInView, true));
-    film.classList.remove("awaiting-input");
-  }
-  function playInView() {
-    if (!visible || document.hidden) {
-      film.pause();
-      return;
+  });
+
+  // Each background plays only while visible. Defer the footer MP4 until it is needed.
+  const retryEvents = ["touchend", "click", "keydown"];
+  all("#haul-film, .footer-landscape video").forEach(video => {
+    let visible = !("IntersectionObserver" in window);
+    video.muted = true;
+
+    function stopRetrying() {
+      retryEvents.forEach(type => document.removeEventListener(type, playInView, true));
+      video.classList.remove("awaiting-input");
     }
-    if (!film.paused || film.error) return;
-    film.play().catch(error => {
-      if (error.name !== "NotAllowedError" || !film.paused) return;
-      // Some mobile browsers require a gesture even for silent video.
-      film.classList.add("awaiting-input");
-      retryEvents.forEach(type => document.addEventListener(type, playInView, { capture: true, passive: true }));
-    });
-  }
-  function stillFrame() {
-    stopRetrying();
-    film.hidden = true;
-    chapter.textContent = chapters[0][1];
-  }
-  film.addEventListener("error", stillFrame);
-  film.addEventListener("playing", stopRetrying);
-  film.addEventListener("timeupdate", updateCaption);
-  document.addEventListener("visibilitychange", playInView);
-  window.addEventListener("pageshow", playInView);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      playInView();
-    }).observe(film);
-  } else playInView();
-  if (film.error) stillFrame();
+    function playInView() {
+      if (!visible || document.hidden) {
+        video.pause();
+        return;
+      }
+      if (!video.src && video.dataset.src) video.src = video.dataset.src;
+      if (!video.paused || video.error) return;
+      video.play().catch(error => {
+        if (error.name !== "NotAllowedError" || !video.paused) return;
+        // Some mobile browsers require a gesture even for silent video.
+        video.classList.add("awaiting-input");
+        retryEvents.forEach(type => document.addEventListener(type, playInView, { capture: true, passive: true }));
+      });
+    }
+    function stillFrame() {
+      stopRetrying();
+      video.hidden = true;
+      if (video === film) chapter.textContent = chapters[0][1];
+    }
+    video.addEventListener("error", stillFrame);
+    video.addEventListener("playing", stopRetrying);
+    document.addEventListener("visibilitychange", playInView);
+    window.addEventListener("pageshow", playInView);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        playInView();
+      }).observe(video);
+    } else playInView();
+    if (video.error) stillFrame();
+  });
 
   // Filters and deep links to evaluations
   const works = all(".pub-item");
