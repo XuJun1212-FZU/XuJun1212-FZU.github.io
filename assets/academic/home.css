@@ -73,9 +73,18 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
 .site-header-inner { height: var(--header) }
 .brand,.brand-logos,.nav,.nav a { display: flex; align-items: center }
 .brand { gap: 15px; white-space: nowrap }
-.brand-logos { gap: 4px }
+.brand-logos { gap: 4px; flex: none }
 .brand-logo { width: 43px; height: 43px; object-fit: contain; transition: transform var(--motion) }
 .brand-logo-fzu,.brand-logo-zhixiao { scale: 1.04 }
+/* Fit the wide bilingual mark to the same visible height as the adjacent seals. */
+.brand-logos .brand-logo-lab {
+    position: relative; overflow: hidden; width: auto; aspect-ratio: 1.38;
+    mix-blend-mode: multiply;
+}
+.brand-logo-lab img {
+    position: absolute; max-width: none; height: 195%; width: auto;
+    top: 50%; left: 50%; transform: translate(-50%, -48.85%);
+}
 .brand-copy { border-left: 1px solid var(--line); padding-left: 15px; line-height: 1.35 }
 .brand-title { font-size: 18px; font-weight: 700; letter-spacing: .03em }
 .brand-subtitle { color: var(--muted); margin-top: 3px; font-size: 11px; letter-spacing: .44em }
@@ -734,6 +743,9 @@ html:has(dialog[open]) { overflow: hidden }
 }
 @media (max-width:370px) {
     :root { --portrait: 88px }
+    .site-header-inner { width: 94%; gap: 4px }
+    .brand { gap: 6px }
+    .brand-copy { padding-left: 6px }
     .brand-logo { width: 29px; height: 29px }
     .brand-title { font-size: 15px }
     .identity h1 { font-size: 36px }
