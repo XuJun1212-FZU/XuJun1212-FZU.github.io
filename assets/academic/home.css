@@ -76,13 +76,14 @@ a:is(:hover,:focus-visible) .i-out { transform: translate(2px,-2px) }
 .brand-logos { gap: 4px; flex: none }
 .brand-logo { width: 43px; height: 43px; object-fit: contain; transition: transform var(--motion) }
 .brand-logo-fzu,.brand-logo-zhixiao { scale: 1.04 }
-/* Fit the wide bilingual mark to the same visible height as the adjacent seals. */
+/* Balance the wide lab mark with the seals and crop below the bilingual name. */
 .brand-logos .brand-logo-lab {
-    position: relative; overflow: hidden; width: auto; aspect-ratio: 1.38;
+    position: relative; overflow: hidden; width: auto; aspect-ratio: 1.15;
     mix-blend-mode: multiply;
 }
 .brand-logo-lab img {
-    position: absolute; max-width: none; height: 195%; width: auto;
+    position: absolute; max-width: none; height: 162%; width: auto;
+    clip-path: inset(25% 15% 27%);
     top: 50%; left: 50%; transform: translate(-50%, -48.85%);
 }
 .brand-copy { border-left: 1px solid var(--line); padding-left: 15px; line-height: 1.35 }
