@@ -9,7 +9,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="personal_data/portrait-20261029.jpg" type="image/jpeg">
     <link rel="preload" as="image" href="assets/academic/heavy-haul.webp" type="image/webp">
-    <link rel="stylesheet" href="assets/academic/home.css?v=labmark2">
+    <link rel="stylesheet" href="assets/academic/home.css?v=social1">
     <script src="js/academic-home.js?v=autoplay-both2" defer></script>
     <noscript>
         <style>
@@ -41,6 +41,41 @@
         <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
         <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-8q-2 0-2-2v-8q0-2 2-2ZM5 15q-2 0-2-2V5q0-2 2-2h8q2 0 2 2"/></symbol>
         <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 13v-3a6 6 0 0 1 6-6M4 12h6v7H4zM14 13v-3a6 6 0 0 1 6-6m-6 8h6v7h-6z"/></symbol>
+        <symbol id="i-xiaohongshu" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="24" fill="#ff2442"/>
+            <g fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 21q-.3 4.5-2 7.3M10.7 17.8v10.8q0 1.5-1.5 1.5h-.9M14.3 21q.4 4.5 1.8 7.3"/>
+                <path d="m21.4 17.7-3.3 5.1h4.4L18.8 27h3.5M18 30.4l4.4-.6M24.7 19.1h5M27.2 19.1v10.6M24.2 29.7h6"/>
+                <path d="M32.7 20h6q1.3 0 1.3 1.3v2.8M32 24.1h9.5q1.4 0 1.4 1.5v3q0 1.4-1.5 1.4h-1.5M35.3 17.6v12.7"/>
+            </g>
+            <circle cx="42.6" cy="18.7" r="1.35" fill="#fff"/>
+        </symbol>
+        <defs>
+            <path id="douyin-note" d="M24 9h5.1c.5 4.4 3.4 7.3 7.9 7.7v5.1a13.4 13.4 0 0 1-7.9-2.7v10.2a9.6 9.6 0 1 1-8.4-9.5v5.3a4.4 4.4 0 1 0 3.3 4.2Z"/>
+        </defs>
+        <symbol id="i-douyin" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="24" fill="#121218"/>
+            <use href="#douyin-note" x="-1.45" y="-1.35" fill="#25f4ee"/>
+            <use href="#douyin-note" x="1.45" y="1.35" fill="#fe2c55"/>
+            <use href="#douyin-note" fill="white"/>
+        </symbol>
+        <symbol id="i-scholar" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="24" fill="#4285f4"/>
+            <path d="m5 22 19-14 19 14-19 14z" fill="#fff"/>
+            <path d="M5 22h38L24 36z" fill="#174ea6"/>
+            <circle cx="24" cy="30" r="10.5" fill="#a8c7fa"/>
+            <path d="M13.5 30a10.5 10.5 0 0 1 21 0Z" fill="#e8f0fe"/>
+        </symbol>
+        <symbol id="i-researchgate" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="24" fill="#00bda8"/>
+            <path fill="#fff" fill-rule="evenodd" d="M10 13h10q9 0 9 6.5 0 4.8-5.9 6.2l6.6 8.6q1.2 1.6 3.5 1.6V37h-6.6l-7.9-10.8H17v7.2q0 2.4 3.2 2.4V37H10v-1.2q3.1 0 3.1-2.4V16.7q0-2.5-3.1-2.5Zm7 1.8v9.8h1.8q6 0 6-5 0-5.7-7.8-4.8Z"/>
+            <path d="M38.2 12a4.4 4.4 0 1 0 0 5.7v-3h-3.7" stroke="white" stroke-width="1.8" fill="none"/>
+        </symbol>
+        <symbol id="i-orcid" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="24" fill="#a6ce39"/>
+            <circle cx="13.7" cy="12.2" r="2.45" fill="#fff"/>
+            <path fill="#fff" fill-rule="evenodd" d="M11.8 17.4h3.8V37h-3.8zM20 11h7.4C44 11 44 37 27.4 37H20zm3.8 3.5v19h3.3c12.2 0 12.2-19 0-19z"/>
+        </symbol>
     </svg>
     <header class="site-header">
         <div class="container site-header-inner">
@@ -732,6 +767,17 @@
                                 <div class="contact-label">邮箱</div>
                                 <div class="contact-value"><a href="mailto:xujun_fzu@126.com">xujun_fzu@126.com</a><button type="button" class="copy-mail" aria-label="复制邮箱地址" title="复制邮箱地址" hidden><svg class="icon i-copy" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copyResult" role="status"></span></div>
                             </div>
+                            <div class="contact-item">
+                                <div class="contact-label">社交账号</div>
+                                <div class="social-links">
+                                    <a href="https://xhslink.com/o/4zcEGMw2cA2" target="_blank" rel="noopener noreferrer">
+                                        <svg class="social-icon" aria-hidden="true"><use href="#i-xiaohongshu"/></svg>小红书
+                                    </a>
+                                    <a href="https://v.douyin.com/YtT0Fom0MTw/?utm_campaign=client_share&amp;app=aweme&amp;utm_medium=ios&amp;tt_from=more&amp;utm_source=more" target="_blank" rel="noopener noreferrer">
+                                        <svg class="social-icon" aria-hidden="true"><use href="#i-douyin"/></svg>抖音
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </article>
 
@@ -743,7 +789,7 @@
                                 <span>链接待补充</span>
                             </div>
                             <a class="link-item" href="https://orcid.org/0009-0004-7286-7874" target="_blank" rel="noopener noreferrer">
-                                ORCID
+                                <span class="platform-name"><svg class="social-icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</span>
                                 <span>0009-0004-7286-7874</span>
                             <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                             <a class="link-item" href="html/news.html">
@@ -755,11 +801,11 @@
                                 <span>站点运行数据</span>
                             <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                             <a class="link-item" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=yvkBtS8AAAAJ&amp;view_op=list_works&amp;gmla=AKCpqFywMUffw8xG1fZyqmGI-X6ansnMcGqq_-qfeXvlhIMXl7chMWaMCqBZvQQBIVzCQY6U9327h0tcYP_5LuOKNOJEAdYZxYh2Dk6OfAaX6wMJMOKzyWSHOA361BY_C09B" target="_blank" rel="noopener noreferrer">
-                                谷歌学术平台
+                                <span class="platform-name"><svg class="social-icon" aria-hidden="true"><use href="#i-scholar"/></svg>谷歌学术平台</span>
                                 <span>Google Scholar</span>
                             <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                             <a class="link-item" href="https://www.researchgate.net/profile/Jun-Xu-169?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">
-                                研究之家平台
+                                <span class="platform-name"><svg class="social-icon" aria-hidden="true"><use href="#i-researchgate"/></svg>研究之家平台</span>
                                 <span>ResearchGate</span>
                             <svg class="icon i-out" aria-hidden="true"><use href="#i-out"/></svg></a>
                         </div>
@@ -784,15 +830,23 @@
                     <span lang="en">Jun Xu<svg viewBox="0 0 120 12" aria-hidden="true"><path d="M2 11C27 5 70 1 118 3Q53 4 2 11" fill="currentColor"/></svg></span>
                 </a>
                 <div class="foot-links">
-                    <a href="https://scholar.google.com/citations?user=yvkBtS8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-                    <a href="https://www.researchgate.net/profile/Jun-Xu-169" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-                    <a href="https://orcid.org/0009-0004-7286-7874" target="_blank" rel="noopener noreferrer">ORCID</a>
+                    <a href="https://scholar.google.com/citations?user=yvkBtS8AAAAJ" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>
+                    <a href="https://www.researchgate.net/profile/Jun-Xu-169" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a>
+                    <a href="https://orcid.org/0009-0004-7286-7874" target="_blank" rel="noopener noreferrer"><svg class="social-icon" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a>
                 </div>
             </div>
             <div class="footer-address">
                 <a href="mailto:xujun_fzu@126.com" class="footer-mail"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6l7.2 5.4q1.3 1 2.6 0L20.5 6"/></svg>xujun_fzu@126.com</a>
                 <button class="copy-mail" type="button" aria-label="复制邮箱" title="复制邮箱" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H4v12h1"/></svg></button>
                 <span id="footerCopyResult" role="status"></span>
+                <div class="social-links">
+                    <a href="https://xhslink.com/o/4zcEGMw2cA2" target="_blank" rel="noopener noreferrer">
+                        <svg class="social-icon" aria-hidden="true"><use href="#i-xiaohongshu"/></svg>小红书
+                    </a>
+                    <a href="https://v.douyin.com/YtT0Fom0MTw/?utm_campaign=client_share&amp;app=aweme&amp;utm_medium=ios&amp;tt_from=more&amp;utm_source=more" target="_blank" rel="noopener noreferrer">
+                        <svg class="social-icon" aria-hidden="true"><use href="#i-douyin"/></svg>抖音
+                    </a>
+                </div>
             </div>
             <div class="foot-small">
                 <span>© 2026 徐浚 · 福州大学</span>
