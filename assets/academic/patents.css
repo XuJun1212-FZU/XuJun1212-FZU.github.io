@@ -1,0 +1,12 @@
+.patent-entry dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 15rem),1fr));gap:.45rem 1.25rem;margin:.75rem 0 0}
+.patent-entry dl div {display:flex;gap:.7rem;align-items:baseline}
+.patent-entry dt {color:#53677b;flex:none}
+.patent-entry dd {margin:0;overflow-wrap:anywhere}
+.patent-inventors {grid-column:1/-1}
+.patent-entry h3 a:hover {text-decoration:underline}
+.patent-active {color:#177247;font-weight:600}
+.patent-other {color:#316a91;background:#e1f1ff;border-radius:.3em;padding:0 .45em}
+.patent-note {color:#53677b;font-size:.9rem;margin:.7rem 0 1rem}
+.patent-archive {padding-block:2.5rem}
+.patent-archive select {font:inherit;padding:.35rem;margin:.5rem 0 1rem}
+
