@@ -398,19 +398,10 @@ html:has(dialog[open]) { overflow: hidden }
 .copy-mail { margin-left: 6px; width: 36px; height: 36px; color: var(--accent); border-radius: 6px }
 .copy-mail:hover { background: #d8eaff }
 #copyResult { font-size: 13px; color: var(--muted) }
-.link-item span:not(.platform-name) { font-size: 14px; color: var(--muted); margin-left: auto }
+.link-item span { font-size: 14px; color: var(--muted); margin-left: auto }
 .link-item { transition: color var(--motion),padding var(--motion) }
 .link-item .icon { color: var(--accent); width: 16px }
 .link-item:hover { color: var(--accent) }
-.platform-name,.social-links a,.foot-links a {
-    display: inline-flex; gap: 8px; align-items: center; white-space: nowrap;
-}
-.social-icon { width: 24px; height: 24px; flex: none }
-.social-links { display: flex; align-items: center; gap: 24px }
-.social-links a { color: #165799; font-weight: 500; min-height: 36px }
-.social-links a:is(:hover,:focus-visible) { color: var(--accent); text-decoration: underline; text-underline-offset: 4px }
-.contact-item:has(.social-links) { padding-block: 4px }
-.contact-item .social-links { flex-wrap: wrap; gap: 0 clamp(15px,4vw,24px) }
 .footer-motto { color: #243e5d; text-align: center; font: 600 clamp(12px,3.6vw,21px)/1.6 "STKaiti","KaiTi","Songti SC","SimSun",serif; letter-spacing: .06em; margin-top: 30px }
 
 /* Wind blade transport footer */
@@ -480,9 +471,8 @@ html:has(dialog[open]) { overflow: hidden }
 }
 .foot-links a:is(:hover,:focus-visible) { background-size: 100% 1px; color: #0a78c3 }
 .footer-address { gap: 4px; margin: 22px 0 26px }
-.footer-address .social-links { margin-left: auto; gap: 32px }
 .footer-mail { display: inline-flex; align-items: center; justify-content: center; gap: .54em; color: #165799; font-weight: 500 }
-.footer-address svg:not(.social-icon) {
+.footer-address svg {
     width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor;
     stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }
@@ -514,20 +504,13 @@ html:has(dialog[open]) { overflow: hidden }
     .footer-mission { --line-offset: 1.2em; margin-bottom: 41vw; font-size: 5.9vw; letter-spacing: .018em; line-height: 1.6 }
     .footer-main,.foot-links,.foot-small { gap: 15px; flex-wrap: wrap }
     .footer-main { flex-direction: column; align-items: flex-start }
-    .foot-links { margin-left: 0; gap: 12px; font-size: .95rem }
-    .foot-links a { gap: 5px; min-height: 36px }
-    .social-icon { width: 22px; height: 22px }
-    .footer-address { flex-wrap: wrap; margin: 3px 0 16px }
-    .footer-address .social-links { order: -1; flex-basis: 100%; margin: 0; gap: 24px; font-size: 15px }
+    .foot-links { margin-left: 0; font-size: .95rem }
+    .footer-address { margin: 12px 0 16px }
 }
-@media (max-width:400px) {
-    .site-footer { --footer-width: 90% }
-    .foot-links { gap: 2.5vw; font-size: clamp(12px,3.75vw,.95rem) }
-    .foot-links a { gap: 1vw }
-    .foot-links .social-icon { width: clamp(19px,5.5vw,22px); height: auto; aspect-ratio: 1 }
-}
+@media (max-width:400px) { .site-footer { --footer-width: 90% } }
 @media (max-width:365px) {
     .footer-logo span { font-size: 2rem }
+    .foot-links { gap: 9px; font-size: .89rem }
 }
 .back-top { position: fixed; bottom: 26px; right: 20px; z-index: 10; color: var(--accent); background: white; box-shadow: 0 5px 22px #0d2d5a20 }
 @keyframes enter { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
@@ -754,8 +737,8 @@ html:has(dialog[open]) { overflow: hidden }
     .contact-grid { gap: 18px }
     .contact-card h3 { margin-bottom: 8px }
     .contact-item,.link-item { font-size: 14px; column-gap: 9px; padding-block: 6px; min-height: 44px }
-    .contact-label { min-width: 4em }
-    .link-item span:not(.platform-name),#copyResult { font-size: 12px }
+    .contact-label { min-width: 46px }
+    .link-item span,#copyResult { font-size: 12px }
     .footer-motto { font-size: 3.7vw; letter-spacing: .055em; margin-top: 18px }
     .back-top { bottom: 18px; right: 12px; width: 38px; height: 38px }
 }
