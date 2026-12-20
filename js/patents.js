@@ -16,6 +16,13 @@
         {"type":"发明专利","name":"一种容积/节流调速模式切换的电液转向系统及控制方法","number":"ZL202310853443.4","people":["林谢昭","徐浚","杜恒","李苏","俞建超","丁凯毅","张志忠","郑于蓝","章小龙"],"status":"有权","granted":"2026-02-06","filed":"2023-07-12","publication":"CN116890909B"},
         {"type":"发明专利","name":"泵控主驱横拉杆辅助阀控的电液转向系统及控制方法","number":"ZL202310469334.2","people":["杜恒","李函锦","李苏","章小龙","徐浚","张志忠","黄惠","李雨铮"],"status":"有权","granted":"2026-03-17","filed":"2023-04-27","publication":"CN116331342B"}
     ];
+    records.sort((first, second) => {
+        const rankDifference = first.people.indexOf('徐浚') - second.people.indexOf('徐浚');
+        if (rankDifference) return rankDifference;
+        if (first.granted && second.granted) return first.granted.localeCompare(second.granted);
+        return Number(Boolean(second.granted)) - Number(Boolean(first.granted));
+    });
+
     const category = document.getElementById('patent-category');
     const render = () => {
         const fragment = document.createDocumentFragment();
