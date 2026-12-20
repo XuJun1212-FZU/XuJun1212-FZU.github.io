@@ -28,10 +28,19 @@
             card.className = 'item patent-entry';
             const heading = document.createElement('h3');
             heading.className = 'item-title';
+            const date = document.createElement(record.granted ? 'time' : 'span');
+            date.className = 'project-date';
+            if (record.granted) {
+                date.dateTime = record.granted;
+                date.textContent = record.granted.slice(0, 7).replace('-', '.');
+                date.title = '授权时间 ' + record.granted;
+            } else {
+                date.textContent = '待授权';
+            }
             const link = document.createElement('a');
             link.href = 'https://patents.google.com/patent/' + record.publication + (record.publication.startsWith('GB') ? '/en' : '/zh');
             link.textContent = record.name;
-            heading.append(link);
+            heading.append(date, link);
             const details = document.createElement('dl');
             for (const [label, value] of [
                 ['知识产权类别', record.type],
