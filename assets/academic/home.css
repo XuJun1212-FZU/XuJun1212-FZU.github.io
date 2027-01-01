@@ -376,6 +376,7 @@ html:has(dialog[open]) { overflow: hidden }
 .person-content { display: flex; flex-direction: column; align-items: center; flex: 1; margin-top: 20px }
 .person-name { font-size: 20px; letter-spacing: .05em }
 .person-role { color: #205291; font-size: 15px; margin-top: 3px }
+.person-name > .person-role { color: #7b3fa1 }
 .person-intro { color: var(--muted); font-size: 14px; line-height: 1.85; margin: 12px 0 16px; text-align: justify }
 #team .person-intro { font-size: 13px; margin: 4px 0 0; text-align: center }
 .person-link { margin-top: auto; font-size: 14px; padding-inline: 10px }
